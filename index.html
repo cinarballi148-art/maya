@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maya</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17594a">
+<link rel="icon" href="maya-kopek-192.png">
+<link rel="apple-touch-icon" href="maya-kopek-192.png">
+<style>
+:root{
+  --bg:#f2f7f4;--bg2:#e3eee8;--fg:#112923;--muted:#4d6b63;
+  --card:rgba(255,255,255,0.88);--card-solid:#ffffff;--line:rgba(23,89,74,0.13);
+  --accent:#145c4b;--accent-2:#1e8068;--on:#ffffff;
+  --ball:#d9ea4f;--onball:#112923;
+  --shadow:0 8px 24px rgba(17,41,35,0.07);--shadow-sm:0 2px 8px rgba(17,41,35,0.05);
+  --fur:#d99a55;--ear:#8a5527;--muzzle:#f8e6c8;
+  --glass:rgba(255,255,255,0.72);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1815;--bg2:#102722;--fg:#ecf5f1;--muted:#8eb0a6;
+    --card:rgba(20,44,38,0.82);--card-solid:#142c26;--line:rgba(217,234,79,0.12);
+    --accent:#d9ea4f;--accent-2:#c4d838;--on:#0e211c;
+    --ball:#d9ea4f;--onball:#0e211c;
+    --shadow:0 12px 32px rgba(0,0,0,0.38);--shadow-sm:0 4px 12px rgba(0,0,0,0.22);
+    --fur:#dfa563;--ear:#9c6432;--muzzle:#f8e6c8;
+    --glass:rgba(13,31,27,0.78);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f2f7f4;--bg2:#e3eee8;--fg:#112923;--muted:#4d6b63;
+  --card:rgba(255,255,255,0.88);--card-solid:#ffffff;--line:rgba(23,89,74,0.13);
+  --accent:#145c4b;--accent-2:#1e8068;--on:#ffffff;
+  --ball:#d9ea4f;--onball:#112923;
+  --shadow:0 8px 24px rgba(17,41,35,0.07);--shadow-sm:0 2px 8px rgba(17,41,35,0.05);
+  --fur:#d99a55;--ear:#8a5527;--muzzle:#f8e6c8;
+  --glass:rgba(255,255,255,0.72);
+}
+:root[data-theme="dark"]{
+  --bg:#0a1815;--bg2:#102722;--fg:#ecf5f1;--muted:#8eb0a6;
+  --card:rgba(20,44,38,0.82);--card-solid:#142c26;--line:rgba(217,234,79,0.12);
+  --accent:#d9ea4f;--accent-2:#c4d838;--on:#0e211c;
+  --ball:#d9ea4f;--onball:#0e211c;
+  --shadow:0 12px 32px rgba(0,0,0,0.38);--shadow-sm:0 4px 12px rgba(0,0,0,0.22);
+  --fur:#dfa563;--ear:#9c6432;--muzzle:#f8e6c8;
+  --glass:rgba(13,31,27,0.78);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  height:100dvh;
+  background:radial-gradient(circle at 50% -10%, var(--bg2) 0%, var(--bg) 55%);
+  color:var(--fg);
+  font:15.5px/1.5 ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,sans-serif;
+  display:flex;flex-direction:column;
+  max-width:680px;margin:auto;
+  overflow:hidden;
+}
+
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .14s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease}
+button:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.dog{stroke:none;width:100%;height:100%;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.12))}
+.dog .fur{fill:var(--fur)}.dog .ear{fill:var(--ear)}.dog .muz{fill:var(--muzzle)}.dog .ink{fill:#2a1c10}.dog .shine{fill:#fff}.dog .tongue{fill:#e8808a}
+
+/* Header */
+header{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;
+  background:var(--glass);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  z-index:10;flex:none;
+}
+.av{
+  width:42px;height:42px;flex:none;
+  border-radius:14px;
+  background:var(--card-solid);
+  border:1px solid var(--line);
+  padding:3px;
+  box-shadow:var(--shadow-sm);
+}
+.who{flex:1;min-width:0}
+.who b{display:block;font-size:18px;line-height:1.15;font-weight:800;letter-spacing:-0.2px}
+.who span{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--muted);font-size:12.5px;font-weight:500;
+}
+.who span::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,0.7);
+}
+.icon{
+  width:42px;height:42px;border-radius:13px;
+  border:1px solid var(--line);
+  background:var(--card);
+  display:grid;place-items:center;flex:none;padding:0;
+  box-shadow:var(--shadow-sm);
+}
+.icon:hover{border-color:var(--accent)}
+
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+
+/* Home */
+#home{
+  flex:1;overflow-y:auto;
+  padding:12px 16px 16px;
+  display:flex;flex-direction:column;gap:20px;
+}
+.hero{margin-block:auto;text-align:center;padding:8px 0}
+.hero .dog{width:min(144px,22dvh);height:min(144px,22dvh)}
+.hero h1{
+  font-size:31px;line-height:1.15;margin:12px 0 6px;
+  font-weight:800;letter-spacing:-0.5px;text-wrap:balance;
+}
+.hero p{margin:0;color:var(--muted);font-size:15px}
+
+.dog .ear{transform-box:fill-box;transform-origin:50% 10%}
+.hero .ear.l{animation:flapl 1.1s .4s ease-in-out}.hero .ear.r{animation:flapr 1.1s .4s ease-in-out}
+@keyframes flapl{30%,70%{transform:rotate(14deg)}50%{transform:rotate(0)}}
+@keyframes flapr{30%,70%{transform:rotate(-14deg)}50%{transform:rotate(0)}}
+
+/* Quick Action Tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles button{
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  text-align:left;
+  border:1px solid var(--line);
+  background:var(--card);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:20px;
+  padding:16px;
+  font-weight:700;font-size:15px;line-height:1.25;
+  box-shadow:var(--shadow-sm);
+}
+.tiles button:hover{
+  border-color:var(--accent);
+  box-shadow:var(--shadow);
+  transform:translateY(-2px);
+}
+.tiles svg{
+  color:var(--accent);width:26px;height:26px;
+  padding:5px;border-radius:10px;box-sizing:content-box;
+  background:rgba(217,234,79,0.16);
+}
+
+/* Chat Log */
+#log{
+  flex:1;overflow-y:auto;
+  padding:16px 14px;
+  display:flex;flex-direction:column;gap:10px;
+  scroll-behavior:smooth;
+}
+main:not(:has(.me)) #log{flex:0 1 auto;max-height:45%;padding-block:0}
+main:not(:has(.me)) #log .m:first-child{display:none}
+main:has(.me) #home{display:none}
+
+.m{
+  padding:12px 16px;
+  border-radius:8px 20px 20px 20px;
+  background:var(--card-solid);
+  border:1px solid var(--line);
+  max-width:86%;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  align-self:flex-start;flex:none;
+  box-shadow:var(--shadow-sm);
+  animation:in .2s cubic-bezier(.16,1,.3,1);
+}
+.m.me{
+  align-self:flex-end;
+  border-radius:20px 8px 20px 20px;
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:var(--on);
+  border-color:transparent;
+  font-weight:500;
+}
+@keyframes in{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.m a{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:10px;padding:9px 16px;
+  border-radius:14px;
+  background:var(--ball);color:var(--onball);
+  font-weight:700;text-decoration:none;
+  box-shadow:var(--shadow-sm);
+}
+
+/* Chips */
+#chips{
+  display:flex;gap:8px;overflow-x:auto;
+  padding:6px 14px 10px;scrollbar-width:none;flex:none;
+}
+#chips::-webkit-scrollbar{display:none}
+#chips button,.cmd{
+  border:1px solid var(--line);
+  background:var(--card);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:999px;
+  padding:8px 15px;
+  white-space:nowrap;font-size:13.5px;font-weight:600;
+  box-shadow:var(--shadow-sm);
+}
+#chips button:hover,.cmd:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+/* Input Bar */
+form{
+  display:flex;align-items:center;gap:8px;
+  margin:0 12px calc(12px + env(safe-area-inset-bottom));
+  padding:6px 6px 6px 14px;
+  border-radius:999px;
+  background:var(--card-solid);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  transition:border-color .2s, box-shadow .2s;
+}
+form:focus-within{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(217,234,79,0.22), var(--shadow);
+}
+input{
+  flex:1;min-width:0;font:inherit;color:inherit;
+  padding:9px 6px;border:0;background:transparent;
+}
+input::placeholder{color:var(--muted)}
+input:focus-visible{outline:0}
+#mic{border:0;background:transparent;box-shadow:none;border-radius:50%}
+#mic[hidden]{display:none}
+#mic[aria-pressed="true"]{background:var(--accent);color:var(--on);box-shadow:0 0 14px rgba(217,234,79,0.45)}
+.send{
+  width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--ball);color:var(--onball);
+  display:grid;place-items:center;flex:none;padding:0;
+  box-shadow:0 4px 12px rgba(217,234,79,0.35);
+}
+
+/* Commands Dialog Sheet */
+dialog{
+  border:0;padding:0;
+  background:var(--bg);color:var(--fg);
+  width:100%;max-width:680px;max-height:84dvh;
+  margin:auto auto 0;
+  border-radius:28px 28px 0 0;
+  box-shadow:0 -12px 40px rgba(0,0,0,0.28);
+}
+dialog[open]{animation:up .24s cubic-bezier(.16,1,.3,1)}
+@keyframes up{from{transform:translateY(48px);opacity:0}}
+dialog::backdrop{background:rgba(5,16,13,.6);backdrop-filter:blur(4px)}
+.sheet{padding:14px 16px 28px;overflow-y:auto;max-height:84dvh}
+.sheet h2{
+  font-size:13px;text-transform:uppercase;letter-spacing:0.8px;
+  color:var(--muted);margin:20px 4px 10px;font-weight:800;
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row .cmd{
+  white-space:normal;text-align:left;
+  border-radius:16px;padding:12px 14px;
+  font-weight:600;
+}
+.top{
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:-14px;background:var(--bg);
+  padding:10px 0 12px;border-bottom:1px solid var(--line);z-index:2;
+}
+.top b{font-size:20px;font-weight:800}
+
+/* Games & Animations (kept intact) */
+.m.game{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:170px;padding:18px 20px 12px;font-weight:700}
+.m.rolling{color:transparent}
+.fx{display:grid;place-items:center;width:76px;height:76px;color:var(--fg)}
+.die{grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10px;border-radius:18px;background:#fff;border:2px solid #cfd8d4}
+.die i{width:13px;height:13px;border-radius:50%}.die i.on{background:#14302a}
+.coin{border-radius:50%;background:#e9bf3f;border:5px solid #b98a14;color:#4d3704;font-size:32px;font-weight:800}
+.hand{font-size:54px}.num{width:auto;min-width:76px;font-size:44px;font-weight:800}
+.rolling .die{animation:roll .55s linear infinite}@keyframes roll{50%{transform:rotate(180deg) translateY(12px) scale(.9)}100%{transform:rotate(360deg)}}
+.rolling .coin{animation:flip .3s linear infinite}@keyframes flip{50%{transform:translateY(-14px) rotateX(90deg)}}
+.rolling .hand{animation:shake .36s ease-in-out infinite}@keyframes shake{50%{transform:translateY(-16px) rotate(-18deg)}}
+.done .fx{animation:pop .3s ease-out}@keyframes pop{50%{transform:scale(1.2)}}
+.ball,.cookie,.party,.ask{font-size:56px}
+.rolling .ball{animation:shake .3s ease-in-out infinite}.rolling .cookie{animation:shake .45s ease-in-out infinite}
+.rolling .ask{animation:pop .5s ease-in-out}.rolling .party{animation:pop .4s ease-in-out infinite}
+.wheel{border-radius:50%;border:4px solid var(--fg);position:relative;background:conic-gradient(#d9ea4f 0 60deg,#e8808a 0 120deg,#6fb7d6 0 180deg,#e9bf3f 0 240deg,#8fc27a 0 300deg,#d99a55 0)}
+.rolling .wheel{animation:turn 1.8s cubic-bezier(.15,.7,.2,1)}@keyframes turn{to{transform:rotate(1800deg)}}
+.pup{position:relative}.pup i{position:absolute;top:0;left:50%;font-style:normal;opacity:0}
+.rolling .pup{animation:shake .4s ease-in-out infinite}.rolling .pup i{animation:float 1.4s ease-out}
+.pup i:nth-of-type(2){margin-left:-44px;animation-delay:.2s!important}.pup i:nth-of-type(3){margin-left:22px;animation-delay:.35s!important}
+@keyframes float{20%{opacity:1}to{opacity:0;transform:translateY(-34px)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:active{transform:none}}
+@media (max-height:760px){#home{gap:12px}.hero .dog{width:96px;height:96px}.hero h1{font-size:25px;margin-top:6px}
+.tiles{gap:8px}.tiles button{flex-direction:row;align-items:center;padding:12px;font-size:14px}.tiles svg{flex:none;width:22px;height:22px}}
+@media (max-height:540px){.hero .dog{display:none}.hero h1{font-size:21px;margin:0}main:not(:has(.me))~#chips{display:none}}
+
+.foot{font-size:56px}
+.rolling .foot{animation:roll .45s linear infinite}
+.pitch{font-size:56px}
+.rolling .pitch{animation:shake .35s ease-in-out infinite}
+
+
+.apk-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:12px 16px;border-radius:16px;
+  background:var(--ball);color:var(--onball);
+  font-weight:800;font-size:14.5px;text-decoration:none;
+  border:0;box-shadow:var(--shadow-sm);
+  transition:transform .14s ease, box-shadow .18s ease;
+}
+.apk-btn:active{transform:scale(.97)}
+.apk-btn svg{width:19px;height:19px;stroke:currentColor}
+
+/* Ayarlar */
+:root[data-font="small"]{font-size:14px}
+:root[data-font="large"]{font-size:17.5px}
+.set-list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.set-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;border-radius:18px;
+  background:var(--card-solid);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.set-item b{display:block;font-size:15px;font-weight:700;line-height:1.2}
+.set-item small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.seg{
+  display:inline-flex;background:var(--bg2);padding:3px;border-radius:12px;gap:2px;flex:none;
+}
+.seg button{
+  border:0;background:transparent;padding:6px 10px;border-radius:9px;
+  font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;
+}
+.seg button[aria-pressed="true"]{
+  background:var(--card-solid);color:var(--fg);box-shadow:var(--shadow-sm);
+}
+.tgl{
+  position:relative;width:46px;height:27px;border-radius:999px;border:0;
+  background:var(--line);flex:none;padding:0;transition:background .2s;
+}
+.tgl::after{
+  content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;
+  border-radius:50%;background:var(--card-solid);box-shadow:0 1px 4px rgba(0,0,0,.22);
+  transition:transform .2s cubic-bezier(.16,1,.3,1);
+}
+.tgl[aria-pressed="true"]{background:var(--accent)}
+.tgl[aria-pressed="true"]::after{transform:translateX(19px);background:var(--on)}
+.set-danger{
+  color:#dc2626;border-color:rgba(220,38,38,0.28);background:rgba(220,38,38,0.06);
+  width:100%;justify-content:center;padding:12px 16px;border-radius:16px;
+  font-weight:700;border:1px solid rgba(220,38,38,0.28);
+}
+</style>
+</head>
+<body>
+<header><div class="av"><svg class="dog" viewBox="0 0 100 100" aria-hidden="true"><path class="ear l" d="M30 24C14 22 6 40 10 62c2 11 14 12 18 2 5-12 8-26 10-36z"/><path class="ear r" d="M70 24c16-2 24 16 20 38-2 11-14 12-18 2-5-12-8-26-10-36z"/><path class="fur" d="M50 17c-20 0-30 16-30 36 0 22 13 36 30 36s30-14 30-36c0-20-10-36-30-36z"/><ellipse class="muz" cx="50" cy="70" rx="19" ry="16"/><circle class="ink" cx="38" cy="49" r="4.6"/><circle class="ink" cx="62" cy="49" r="4.6"/><circle class="shine" cx="39.6" cy="47.4" r="1.5"/><circle class="shine" cx="63.6" cy="47.4" r="1.5"/><path class="tongue" d="M44 75h12v4a6 6 0 0 1-12 0z"/><path class="ink" d="M42 62c0-6 16-6 16 0 0 4-5 8-8 8s-8-4-8-8z"/><path class="ink" d="M49 68h2v7h-2zM41 74c3 3 7 3 9 0 2 3 6 3 9 0l1 2c-3 4-8 4-10 1-2 3-7 3-10-1z"/></svg></div><div class="who"><b>Maya</b><span>Asistanınız hazır</span></div>
+<button class="icon" id="settingsBtn" type="button" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+<button class="icon" id="clear" type="button" aria-label="Sohbeti temizle"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+<button class="icon" id="open" type="button" aria-label="Komutlar"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button></header>
+<main><div id="home"><div class="hero"><svg class="dog" viewBox="0 0 100 100" aria-hidden="true"><path class="ear l" d="M30 24C14 22 6 40 10 62c2 11 14 12 18 2 5-12 8-26 10-36z"/><path class="ear r" d="M70 24c16-2 24 16 20 38-2 11-14 12-18 2-5-12-8-26-10-36z"/><path class="fur" d="M50 17c-20 0-30 16-30 36 0 22 13 36 30 36s30-14 30-36c0-20-10-36-30-36z"/><ellipse class="muz" cx="50" cy="70" rx="19" ry="16"/><circle class="ink" cx="38" cy="49" r="4.6"/><circle class="ink" cx="62" cy="49" r="4.6"/><circle class="shine" cx="39.6" cy="47.4" r="1.5"/><circle class="shine" cx="63.6" cy="47.4" r="1.5"/><path class="tongue" d="M44 75h12v4a6 6 0 0 1-12 0z"/><path class="ink" d="M42 62c0-6 16-6 16 0 0 4-5 8-8 8s-8-4-8-8z"/><path class="ink" d="M49 68h2v7h-2zM41 74c3 3 7 3 9 0 2 3 6 3 9 0l1 2c-3 4-8 4-10 1-2 3-7 3-10-1z"/></svg><h1 id="hi">Merhaba efendim</h1><p id="day">Ben Maya.</p></div><div class="tiles"><button type="button" data-c="yapılacaklar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-4M4 16l2 2 3-4M13 6h7M13 16h7"/></svg>Yapılacaklar</button><button type="button" data-c="alışveriş listesi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Alışveriş listesi</button><button type="button" data-c="harcamalar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15v12H4zM4 7l12-3v3M15 13h.01"/></svg>Bu ayki harcamalar</button><button type="button" data-c="hava durumu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 18h9a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4.5 4.5 0 0 0 2 9z"/></svg>Hava durumu</button></div><button type="button" class="apk-btn" id="installHomeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Maya'yı Telefona Kur</button></div><div id="log" aria-live="polite"></div></main>
+<div id="chips"><button>saat kaç</button><button>bugünün tarihi</button><button>notları oku</button><button>hava durumu</button><button>yazı tura</button><button>penaltı at</button><button>futbol bilgisi</button><button>yardım</button></div>
+<form id="f"><input id="q" autocomplete="off" enterkeyhint="send" placeholder="Maya'ya yazın" aria-label="Komut"><button class="icon" id="mic" type="button" aria-label="Sesle yaz" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" aria-label="Gönder"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+<dialog id="menu" aria-label="Komutlar" dir="ltr"><div class="sheet" id="sheet"><div class="top"><b>Ne yapayım?</b><button type="button" class="cmd" id="close">Kapat</button></div><h2>Telefon</h2><div class="row"><button type="button" class="cmd">rehber</button><button type="button" class="cmd">kişiler</button><button type="button" class="cmd">konumum</button><button type="button" class="cmd">yakındaki eczane</button><button type="button" class="cmd">pil durumu</button><button type="button" class="cmd">titret</button></div><h2>Günlük</h2><div class="row"><button type="button" class="cmd">saat kaç</button><button type="button" class="cmd">bugünün tarihi</button><button type="button" class="cmd">hava durumu</button><button type="button" class="cmd">notları oku</button><button type="button" class="cmd">100 gün sonra</button></div><h2>Hesap</h2><div class="row"><button type="button" class="cmd">hesapla 12 çarpı 5</button><button type="button" class="cmd">1500 liradan yüzde 20 indirim</button><button type="button" class="cmd">7 çarpım tablosu</button><button type="button" class="cmd">97 asal mı</button><button type="button" class="cmd">2027 yazıyla</button><button type="button" class="cmd">2027 roma</button></div><h2>Çevirme</h2><div class="row"><button type="button" class="cmd">5 km kaç mil</button><button type="button" class="cmd">100 celsius kaç fahrenheit</button><button type="button" class="cmd">2 gb kaç mb</button></div><h2>Bilgi</h2><div class="row"><button type="button" class="cmd">japonya başkenti</button><button type="button" class="cmd">japonya para birimi</button><button type="button" class="cmd">ankara plaka kodu</button><button type="button" class="cmd">konya alan kodu</button><button type="button" class="cmd">altın sembolü</button></div><h2>Siteler</h2><div class="row"><button type="button" class="cmd">youtube aç</button><button type="button" class="cmd">instagram aç</button><button type="button" class="cmd">edevlet aç</button><button type="button" class="cmd">haritalar aç</button></div><h2>Eğlence</h2><div class="row"><button type="button" class="cmd">yazı tura</button><button type="button" class="cmd">zar at</button><button type="button" class="cmd">1 ile 100 arası sayı tut</button><button type="button" class="cmd">sihirli küre</button><button type="button" class="cmd">şans kurabiyesi</button><button type="button" class="cmd">çark çevir</button><button type="button" class="cmd">bilmece</button><button type="button" class="cmd">köpeği sev</button></div><h2>Listeler</h2><div class="row"><button type="button" class="cmd">yapılacaklar</button><button type="button" class="cmd">alışveriş listesi</button><button type="button" class="cmd">harcamalar</button><button type="button" class="cmd">doğum günleri</button></div><h2>Sayaç</h2><div class="row"><button type="button" class="cmd">kronometre başlat</button><button type="button" class="cmd">kronometre durdur</button><button type="button" class="cmd">geri sayım 5 dakika</button></div><h2>Futbol</h2><div class="row"><button type="button" class="cmd">penaltı at</button><button type="button" class="cmd">maç skoru</button><button type="button" class="cmd">futbol bilgisi</button><button type="button" class="cmd">kim kazanır: GS - FB</button><button type="button" class="cmd">kurayla 11 kur</button><button type="button" class="cmd">takım kur: Ali, Veli, Can, Efe, Mert, Cem</button></div><h2>Daha fazlası</h2><div class="row"><button type="button" class="cmd">şifre üret</button><button type="button" class="cmd">100 dolar kaç tl</button><button type="button" class="cmd">sayı tahmin</button><button type="button" class="cmd">taş</button><button type="button" class="cmd">kağıt</button><button type="button" class="cmd">makas</button></div></div></dialog>
+<dialog id="settings" aria-label="Ayarlar"><div class="sheet">
+  <div class="top"><b>Ayarlar</b><button type="button" class="cmd" id="closeSettings">Kapat</button></div>
+  <h2>Görünüm</h2>
+  <div class="set-list">
+    <div class="set-item">
+      <div><b>Tema</b><small>Karanlık, açık veya sistem teması</small></div>
+      <div class="seg" role="group" aria-label="Tema seçimi">
+        <button type="button" data-theme-val="system">Sistem</button>
+        <button type="button" data-theme-val="light">Açık</button>
+        <button type="button" data-theme-val="dark">Karanlık</button>
+      </div>
+    </div>
+    <div class="set-item">
+      <div><b data-i18n="langTitle">Dil</b><small data-i18n="langDesc">Arayüz ve asistan dili</small></div>
+      <select id="langSel" aria-label="Dil seçimi" style="border:1px solid var(--line);background:var(--bg2);color:var(--fg);padding:7px 10px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;max-width:165px;">
+        <option value="tr">Türkçe (TR)</option>
+        <option value="en">English (EN)</option>
+        <option value="de">Deutsch (DE)</option>
+        <option value="fr">Français (FR)</option>
+        <option value="es">Español (ES)</option>
+        <option value="it">Italiano (IT)</option>
+        <option value="pt">Português (PT)</option>
+        <option value="ru">Русский (RU)</option>
+        <option value="ar">العربية (AR)</option>
+        <option value="ja">日本語 (JA)</option>
+        <option value="ko">한국어 (KO)</option>
+        <option value="zh">中文 (ZH)</option>
+        <option value="nl">Nederlands (NL)</option>
+        <option value="pl">Polski (PL)</option>
+        <option value="sv">Svenska (SV)</option>
+        <option value="az">Azərbaycanca (AZ)</option>
+      </select>
+    </div>
+    <div class="set-item">
+      <div><b>Yazı boyutu</b><small>Sohbet ve menü yazı ölçeği</small></div>
+      <div class="seg" role="group" aria-label="Yazı boyutu">
+        <button type="button" data-font-val="small">Küçük</button>
+        <button type="button" data-font-val="normal">Normal</button>
+        <button type="button" data-font-val="large">Büyük</button>
+      </div>
+    </div>
+  </div>
+  <h2>Deneyim</h2>
+  <div class="set-list">
+    <div class="set-item">
+      <div><b>Titreşim</b><small>Oyunlarda ve hatırlatmalarda dokunsal geri bildirim</small></div>
+      <button type="button" class="tgl" id="tglVib" aria-pressed="true" aria-label="Titreşim"></button>
+    </div>
+    <div class="set-item">
+      <div><b>Kısayol çubuğu</b><small>Yazma kutusunun üstündeki hızlı komutları göster</small></div>
+      <button type="button" class="tgl" id="tglChips" aria-pressed="true" aria-label="Kısayol çubuğu"></button>
+    </div>
+  </div>
+  <h2>Kişiselleştirme &amp; Ses</h2>
+  <div class="set-list">
+    <div class="set-item">
+      <div><b>Hitap şekli</b><small>Maya'nın sana nasıl hitap edeceği</small></div>
+      <input id="prefName" type="text" maxlength="24" placeholder="efendim" style="width:125px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);padding:7px 10px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;">
+    </div>
+    <div class="set-item">
+      <div><b>Varsayılan şehir</b><small>'hava durumu' yazınca bakılacak şehir</small></div>
+      <input id="prefCity" type="text" maxlength="32" placeholder="Adana" style="width:125px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);padding:7px 10px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;">
+    </div>
+    <div class="set-item">
+      <div><b>Sesli okuma (TTS)</b><small>Maya cevaplarını sesli okusun</small></div>
+      <button type="button" class="tgl" id="tglTts" aria-pressed="false" aria-label="Sesli okuma"></button>
+    </div>
+    <div class="set-item">
+      <div><b>Otomatik gönderme</b><small>Mikrofon konuşmayı bitirince direkt gönder</small></div>
+      <button type="button" class="tgl" id="tglAutoSend" aria-pressed="true" aria-label="Otomatik gönderme"></button>
+    </div>
+  </div>
+  <h2>Veri</h2>
+  <div class="set-list">
+    <button type="button" class="apk-btn" id="installSetBtn" style="margin-bottom:4px;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Maya'yı Telefona Kur</button>
+    <div class="row">
+      <button type="button" class="cmd" id="exportData" style="text-align:center;">Yedeği İndir (.json)</button>
+      <button type="button" class="cmd" id="importData" style="text-align:center;">Yedeği Yükle</button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <button type="button" class="set-danger" id="resetData">Tüm notları ve listeleri sıfırla</button>
+  </div>
+</div></dialog>
+<script>
+const $=id=>document.getElementById(id), log=$('log'), q=$('q');
+const PREF_KEY='maya-prefs';
+const defaultPrefs={theme:'system',font:'normal',vib:true,chips:true,lang:'tr',name:'efendim',city:'Adana',tts:false,autoSend:true};
+function loadPrefs(){try{return {...defaultPrefs,...(JSON.parse(localStorage.getItem(PREF_KEY))||{})}}catch(e){return {...defaultPrefs}}}
+function savePrefs(p){window._mayaPrefs=p;try{localStorage.setItem(PREF_KEY,JSON.stringify(p))}catch(e){}}
+let prefs=loadPrefs();window._mayaPrefs=prefs;
+const HELP=`Yapabildiklerim:
+saat kaç | bugünün tarihi
+not al: süt al | notları oku | son 3 notu oku
+5 dakika sonra hatırlat: çayı al
+hesapla 12 çarpı 5 | 250'nin yüzde 20'si
+hava durumu | Ankara hava durumu
+google'da kek tarifi ara | youtube'da lofi ara
+merhaba | yazı tura | zar at
+5 km kaç mil | 100 celsius kaç fahrenheit
+34 plaka | ankara plaka kodu
+japonya başkenti | altın sembolü | fe hangi element
+instagram aç | edevlet aç | netflix aç
+japonya para birimi | japonya telefon kodu
+japonya internet uzantısı | japonya hangi kıtada
+7 çarpım tablosu | 97 asal mı | 144 karekökü | 5 faktöriyel
+12 36 ebob | 2027 yazıyla | 2027 roma | roma XIV | 10 ikilik
+100 gün sonra | 29.10.1923 hangi gün | 01.01.2028 kaç gün kaldı
+1 ile 100 arası sayı tut | 1500 liradan yüzde 20 indirim
+yapılacak ekle: ... | yapılacaklar | yapıldı 1 | yapılacak sil 1
+alışverişe ekle: süt | alışveriş listesi
+market 250 lira | harcamalar | son harcamayı sil
+kronometre başlat | kronometre durdur | geri sayım 5 dakika
+notlarda ara süt | son notu sil
+doğum günü ekle: Asel 15.03 | doğum günleri
+şifre üret | 100 dolar kaç tl | sayı tahmin | taş
+kişi ekle: Asel 0532 123 45 67 | kişiler | Asel'i ara
+Asel'e whatsapp: geliyorum | Asel'e mesaj: geliyorum
+rehber | konumum | yakındaki eczane | pil durumu | paylaş: merhaba
+sihirli küre | şans kurabiyesi | bilmece | köpeği sev
+çark çevir: döner, pizza, makarna
+paris hangi ülkenin başkenti
+konya alan kodu | konya hangi bölgede
+demir atom numarası | 26 numaralı element
+penaltı at | maç skoru | futbol bilgisi | kim kazanır: GS - FB
+takım kur: Ali, Veli, Can, Efe | kurayla 11 kur`;
+const fold=s=>s.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().replace(/[çğıöşüâîû]/g,c=>'cgiosuaiu'['çğıöşüâîû'.indexOf(c)]);
+
+/* Eğlence animasyonları: zar, yazı tura, taş kâğıt makas, rastgele sayı */
+function fx(box,text){
+  if(typeof matchMedia!=='function'||!box.classList||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let m,el,spin,end,ms=1100;const make=c=>{const e=document.createElement('span');e.className='fx '+c;e.setAttribute('aria-hidden','true');return e};
+  if((m=text.match(/^Zar: ([1-6])$/))){
+    el=make('die');const pips=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+    for(let i=0;i<9;i++)el.append(document.createElement('i'));
+    const face=n=>[...el.children].forEach((p,i)=>p.className=pips[n-1].includes(i)?'on':'');
+    spin=()=>face(1+Math.floor(Math.random()*6));end=()=>face(+m[1]);
+  }else if((m=text.match(/^(Yazı|Tura)\.$/))){
+    el=make('coin');let n=0;spin=()=>el.textContent=n++%2?'T':'Y';end=()=>el.textContent=m[1][0];ms=1200;
+  }else if((m=text.match(/^Ben: (Taş|Kâğıt|Makas)\./))){
+    el=make('hand');spin=()=>el.textContent='✊';end=()=>el.textContent={'Taş':'✊','Kâğıt':'✋','Makas':'✌️'}[m[1]];
+  }else if((m=text.match(/^Sayı: (\d+)$/))){
+    el=make('num');spin=()=>el.textContent=String(Math.floor(Math.random()*10**m[1].length)).padStart(m[1].length,'0');end=()=>el.textContent=m[1];
+  }else return;
+  box.classList.add('game','rolling');box.prepend(el);spin();
+  const id=setInterval(spin,90);
+  setTimeout(()=>{clearInterval(id);end();box.classList.remove('rolling');box.classList.add('done');buzz(40);log.scrollTop=log.scrollHeight},ms);
+}
+function say(text,me,link){
+  const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=text;
+  if(link){const a=document.createElement('a');a.href=link[1];if(link[1].startsWith('http')){a.target='_blank';a.rel='noopener'}a.textContent=link[0];d.append(document.createElement('br'),a)}
+  if(!me){fx(d,text);if(window._mayaPrefs?.tts&&'speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=(I18N[prefs.lang]||I18N.tr).speech||'tr-TR';speechSynthesis.speak(u);}catch(e){}}}
+  log.append(d);log.scrollTop=log.scrollHeight;
+  return d;
+}
+
+/* Notlar bu telefonun tarayıcısında saklanır */
+const store=(()=>{
+  const read=()=>{try{return JSON.parse(localStorage.getItem('maya-notes'))||[]}catch(e){return []}};
+  return {cloud:false,add:async n=>localStorage.setItem('maya-notes',JSON.stringify([...read(),n])),last:async k=>read().slice(-k),remove:async at=>localStorage.setItem('maya-notes',JSON.stringify(read().filter(n=>n.at!==at)))};
+})();
+
+function calc(expr){
+  const s=expr.replace(/arti/g,'+').replace(/eksi/g,'-').replace(/carpi|x/g,'*').replace(/bolu/g,'/').replace(/,/g,'.').replace(/\s/g,'');
+  const t=s.match(/\d+(\.\d+)?|[-+*\/]/g)||[];
+  if(!s||s.length>100||t.join('')!==s)return null;
+  let i=0;
+  const num=()=>{if(t[i]==='-'){i++;return -num()}const v=t[i++];return /^\d/.test(v)?+v:NaN};
+  const term=()=>{let v=num();while(t[i]==='*'||t[i]==='/'){const o=t[i++],b=num();v=o==='*'?v*b:v/b}return v};
+  let v=term();while(t[i]==='+'||t[i]==='-'){const o=t[i++],b=term();v=o==='+'?v+b:v-b}
+  return i===t.length&&Number.isFinite(v)?v:null;
+}
+const tr=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:6,useGrouping:false});
+const search=(base,x)=>base+encodeURIComponent(x);
+
+const CODES={0:'açık',1:'az bulutlu',2:'parçalı bulutlu',3:'kapalı',45:'sisli',48:'kırağılı sisli',51:'çisentili',53:'çisentili',55:'yoğun çisentili',61:'hafif yağmurlu',63:'yağmurlu',65:'kuvvetli yağmurlu',71:'hafif kar yağışlı',73:'kar yağışlı',75:'yoğun kar yağışlı',80:'sağanaklı',81:'sağanaklı',82:'kuvvetli sağanaklı',95:'gök gürültülü fırtınalı'};
+async function getJSON(url){const r=await fetch(url,{signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error(r.status);return r.json()}
+async function weather(city){try{
+  const names=[city];if(city.length>4&&/(da|de|ta|te)$/i.test(city))names.push(city.slice(0,-2));
+  let place;for(const n of names){place=(await getJSON('https://geocoding-api.open-meteo.com/v1/search?count=1&language=tr&name='+encodeURIComponent(n))).results?.[0];if(place)break}
+  if(!place)return `'${city}' adında bir yer bulamadım.`;
+  const c=(await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`)).current;
+  return `${place.name}: hava ${CODES[c.weather_code]||'değişken'}, ${Math.round(c.temperature_2m)}°C (hissedilen ${Math.round(c.apparent_temperature)}°C), rüzgâr ${Math.round(c.wind_speed_10m)} km/sa. (Kaynak: Open-Meteo.com)`;
+}catch(e){return 'Hava durumunu alamadım. İnternetinizi kontrol edin.'}}
+
+/* Ek komutlar: plaka, başkent, element, birim çevirme, site açma */
+const PLATES='Adana,Adıyaman,Afyonkarahisar,Ağrı,Amasya,Ankara,Antalya,Artvin,Aydın,Balıkesir,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Isparta,Mersin,İstanbul,İzmir,Kars,Kastamonu,Kayseri,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Kahramanmaraş,Mardin,Muğla,Muş,Nevşehir,Niğde,Ordu,Rize,Sakarya,Samsun,Siirt,Sinop,Sivas,Tekirdağ,Tokat,Trabzon,Tunceli,Şanlıurfa,Uşak,Van,Yozgat,Zonguldak,Aksaray,Bayburt,Karaman,Kırıkkale,Batman,Şırnak,Bartın,Ardahan,Iğdır,Yalova,Karabük,Kilis,Osmaniye,Düzce'.split(',');
+const ELEMENTS='Hidrojen H,Helyum He,Lityum Li,Berilyum Be,Bor B,Karbon C,Azot N,Oksijen O,Flor F,Neon Ne,Sodyum Na,Magnezyum Mg,Alüminyum Al,Silisyum Si,Fosfor P,Kükürt S,Klor Cl,Argon Ar,Potasyum K,Kalsiyum Ca,Skandiyum Sc,Titanyum Ti,Vanadyum V,Krom Cr,Manganez Mn,Demir Fe,Kobalt Co,Nikel Ni,Bakır Cu,Çinko Zn,Galyum Ga,Germanyum Ge,Arsenik As,Selenyum Se,Brom Br,Kripton Kr,Rubidyum Rb,Stronsiyum Sr,İtriyum Y,Zirkonyum Zr,Niyobyum Nb,Molibden Mo,Teknesyum Tc,Rutenyum Ru,Rodyum Rh,Paladyum Pd,Gümüş Ag,Kadmiyum Cd,İndiyum In,Kalay Sn,Antimon Sb,Tellür Te,İyot I,Ksenon Xe,Sezyum Cs,Baryum Ba,Lantan La,Seryum Ce,Praseodim Pr,Neodim Nd,Prometyum Pm,Samaryum Sm,Evropiyum Eu,Gadolinyum Gd,Terbiyum Tb,Disprozyum Dy,Holmiyum Ho,Erbiyum Er,Tulyum Tm,İterbiyum Yb,Lutesyum Lu,Hafniyum Hf,Tantal Ta,Volfram W,Renyum Re,Osmiyum Os,İridyum Ir,Platin Pt,Altın Au,Cıva Hg,Talyum Tl,Kurşun Pb,Bizmut Bi,Polonyum Po,Astatin At,Radon Rn,Fransiyum Fr,Radyum Ra,Aktinyum Ac,Toryum Th,Protaktinyum Pa,Uranyum U,Neptünyum Np,Plütonyum Pu,Amerikyum Am,Küriyum Cm,Berkelyum Bk,Kaliforniyum Cf,Aynştaynyum Es,Fermiyum Fm,Mendelevyum Md,Nobelyum No,Lavrensiyum Lr,Rutherfordiyum Rf,Dubniyum Db,Seaborgiyum Sg,Bohriyum Bh,Hassiyum Hs,Meitneriyum Mt,Darmstadtiyum Ds,Röntgenyum Rg,Kopernikyum Cn,Nihonyum Nh,Flerovyum Fl,Moskovyum Mc,Livermoryum Lv,Tennesin Ts,Oganesson Og'.split(',').map(x=>x.split(' '));
+const CAPITALS='Türkiye:Ankara,Almanya:Berlin,Fransa:Paris,İtalya:Roma,İspanya:Madrid,Portekiz:Lizbon,İngiltere:Londra,İrlanda:Dublin,Hollanda:Amsterdam,Belçika:Brüksel,Lüksemburg:Lüksemburg,İsviçre:Bern,Avusturya:Viyana,Polonya:Varşova,Çekya:Prag,Slovakya:Bratislava,Macaristan:Budapeşte,Romanya:Bükreş,Bulgaristan:Sofya,Yunanistan:Atina,Arnavutluk:Tiran,Sırbistan:Belgrad,Hırvatistan:Zagreb,Slovenya:Ljubljana,Bosna Hersek:Saraybosna,Karadağ:Podgorica,Kuzey Makedonya:Üsküp,Kosova:Priştine,Ukrayna:Kiev,Belarus:Minsk,Rusya:Moskova,Moldova:Kişinev,Litvanya:Vilnius,Letonya:Riga,Estonya:Tallinn,Finlandiya:Helsinki,İsveç:Stockholm,Norveç:Oslo,Danimarka:Kopenhag,İzlanda:Reykjavik,Malta:Valletta,Kıbrıs:Lefkoşa,Gürcistan:Tiflis,Ermenistan:Erivan,Azerbaycan:Bakü,Kazakistan:Astana,Özbekistan:Taşkent,Türkmenistan:Aşkabat,Kırgızistan:Bişkek,Tacikistan:Duşanbe,Afganistan:Kabil,Pakistan:İslamabad,Hindistan:Yeni Delhi,Bangladeş:Dakka,Nepal:Katmandu,Bhutan:Thimphu,Maldivler:Male,Çin:Pekin,Japonya:Tokyo,Güney Kore:Seul,Kuzey Kore:Pyongyang,Moğolistan:Ulan Batur,Vietnam:Hanoi,Laos:Vientiane,Kamboçya:Phnom Penh,Tayland:Bangkok,Malezya:Kuala Lumpur,Singapur:Singapur,Endonezya:Cakarta,Filipinler:Manila,İran:Tahran,Irak:Bağdat,Suriye:Şam,Lübnan:Beyrut,Ürdün:Amman,Suudi Arabistan:Riyad,Yemen:Sana,Umman:Maskat,Katar:Doha,Kuveyt:Kuveyt,Bahreyn:Manama,Birleşik Arap Emirlikleri:Abu Dabi,Mısır:Kahire,Libya:Trablus,Tunus:Tunus,Cezayir:Cezayir,Fas:Rabat,Sudan:Hartum,Etiyopya:Addis Ababa,Somali:Mogadişu,Kenya:Nairobi,Uganda:Kampala,Tanzanya:Dodoma,Nijerya:Abuja,Gana:Akra,Senegal:Dakar,Mali:Bamako,Nijer:Niamey,Çad:Encemine,Kamerun:Yaounde,Angola:Luanda,Zambiya:Lusaka,Zimbabve:Harare,Mozambik:Maputo,Madagaskar:Antananarivo,ABD:Washington,Kanada:Ottawa,Meksika:Meksiko,Küba:Havana,Jamaika:Kingston,Panama:Panama,Kosta Rika:San Jose,Guatemala:Guatemala,Honduras:Tegucigalpa,Nikaragua:Managua,Kolombiya:Bogota,Venezuela:Karakas,Ekvador:Quito,Peru:Lima,Brezilya:Brasilia,Paraguay:Asuncion,Uruguay:Montevideo,Arjantin:Buenos Aires,Şili:Santiago,Avustralya:Canberra,Yeni Zelanda:Wellington'.split(',').map(x=>x.split(':'));
+const UNITS=[
+ {milimetre:.001,santimetre:.01,metre:1,kilometre:1000,'inç':.0254,fit:.3048,yarda:.9144,mil:1609.344},
+ {miligram:.001,gram:1,kilogram:1000,ton:1e6,ons:28.349523125,libre:453.59237},
+ {mililitre:.001,santilitre:.01,litre:1,'metreküp':1000,galon:3.785411784},
+ {'km/sa':1/3.6,'mil/sa':.44704,knot:1852/3600,'m/sn':1},
+ {bayt:1,kilobayt:1024,megabayt:1024**2,gigabayt:1024**3,terabayt:1024**4},
+ {saniye:1,dakika:60,saat:3600,'gün':86400,hafta:604800},
+ {metrekare:1,kilometrekare:1e6,hektar:1e4,'dönüm':1000,akre:4046.8564224},
+ {celsius:0,fahrenheit:0,kelvin:0}];
+const SHORT={mm:'milimetre',cm:'santimetre',m:'metre',km:'kilometre',mg:'miligram',g:'gram',gr:'gram',kg:'kilogram',kilo:'kilogram',pound:'libre',ml:'mililitre',cl:'santilitre',lt:'litre',l:'litre',m3:'metreküp',kmh:'km/sa',mph:'mil/sa',byte:'bayt',kb:'kilobayt',mb:'megabayt',gb:'gigabayt',tb:'terabayt',sn:'saniye',dk:'dakika',m2:'metrekare',km2:'kilometrekare',derece:'celsius',santigrat:'celsius'};
+const SITES=Object.fromEntries(('youtube google gmail.com:mail.google.com whatsapp:web.whatsapp.com spotify:open.spotify.com netflix.com instagram.com facebook.com x.com tiktok.com reddit.com linkedin.com pinterest.com twitch.tv discord.com telegram:web.telegram.org github.com stackoverflow.com wikipedia:tr.wikipedia.org chatgpt.com gemini:gemini.google.com claude:claude.ai haritalar:maps.google.com drive:drive.google.com takvim:calendar.google.com fotoğraflar:photos.google.com çeviri:translate.google.com haberler:news.google.com trendyol.com hepsiburada.com amazon:amazon.com.tr n11.com sahibinden.com letgo.com yemeksepeti.com getir.com enpara.com edevlet:turkiye.gov.tr mhrs:mhrs.gov.tr ösym:osym.gov.tr meb:meb.gov.tr mgm:mgm.gov.tr ptt:ptt.gov.tr trt:trt.net.tr ntv.com.tr sözlük:sozluk.gov.tr ekşi:eksisozluk.com duolingo.com canva.com zoom.us outlook:outlook.live.com bing.com yandex.com.tr steam:store.steampowered.com imdb.com booking.com obilet.com enuygun.com thy:turkishairlines.com')
+ .split(' ').map(x=>{const [n,u]=x.split(':');const name=n.split('.')[0];
+ const host=u||(n.includes('.')?n:n+'.com');return [name,'https://'+host]}));
+const key=s=>fold(s.trim());
+const lookup=(list,name,pick)=>{const tries=[name,name.replace(/'?n?[iu]n$/,''),name.replace(/'.*$/,'')];for(const t of tries){const hit=list.find(x=>key(pick(x))===t);if(hit)return hit}};
+const unitKey={};UNITS.forEach((g,i)=>Object.keys(g).forEach(u=>unitKey[fold(u)]=[i,u]));Object.entries(SHORT).forEach(([a,u])=>unitKey[a]=unitKey[fold(u)]);
+const celsius={celsius:v=>v,fahrenheit:v=>(v-32)/1.8,kelvin:v=>v-273.15}, fromC={celsius:v=>v,fahrenheit:v=>v*1.8+32,kelvin:v=>v+273.15};
+function extra(f){
+  let m;
+  if((m=f.match(/^(-?\d+(?:[.,]\d+)?) ?([a-z][a-z0-9\/]*) (?:kac|=) ([a-z][a-z0-9\/]*)(?: eder| yapar)?$/))){
+    const a=unitKey[m[2]],b=unitKey[m[3]];
+    if(a&&b&&a[0]===b[0]){const v=+m[1].replace(',','.');
+      const r=a[0]===7?fromC[b[1]](celsius[a[1]](v)):v*UNITS[a[0]][a[1]]/UNITS[b[0]][b[1]];
+      say(`${m[1]} ${a[1]} = ${r.toLocaleString('tr-TR',{maximumSignificantDigits:8})} ${b[1]}`);return true}
+  }
+  if((m=f.match(/^(\d{1,2}) plaka(?:li)?(?: hangi il| neresi)?$/))&&PLATES[m[1]-1]){say(`${+m[1]} plaka: ${PLATES[m[1]-1]}`);return true}
+  if((m=f.match(/^(.+?) plaka(?:si| kodu)?(?: kac| ne)?$/))){const c=lookup(PLATES,m[1],x=>x);if(c){say(`${c} plaka kodu: ${String(PLATES.indexOf(c)+1).padStart(2,'0')}`);return true}}
+  if((m=f.match(/^(.+?) baskenti(?: neresi| ne)?$/))){const c=lookup(CAPITALS,m[1],x=>x[0]);if(c){say(`${c[0]} başkenti: ${c[1]}`);return true}}
+  if((m=f.match(/^(.+?) (?:elementinin )?(?:sembolu|simgesi)(?: ne)?$/))){const e=lookup(ELEMENTS,m[1],x=>x[0]);if(e){say(`${e[0]}: ${e[1]} (atom numarası ${ELEMENTS.indexOf(e)+1})`);return true}}
+  if((m=f.match(/^([a-z]{1,2}) (?:hangi element|elementi(?: ne)?)$/))){const e=ELEMENTS.find(x=>x[1].toLowerCase()===m[1]);if(e){say(`${e[1]}: ${e[0]}`);return true}}
+  if((m=f.match(/^(.+?)(?:'?[yn]?[iu])? ac$/))){const n=Object.keys(SITES).find(s=>fold(s)===m[1]||fold(s)===f.slice(0,-3));
+    if(n){say(n+' için dokunun:',false,['Siteyi aç',SITES[n]]);return true}}
+  return false;
+}
+
+/* İkinci komut paketi: ülke bilgileri, il alan kodu ve bölgesi, element numaraları */
+const COUNTRIES=[["Türkiye","tr","90","Türk lirası","Asya ve Avrupa"],["Almanya","de","49","Euro","Avrupa"],["Fransa","fr","33","Euro","Avrupa"],["İtalya","it","39","Euro","Avrupa"],["İspanya","es","34","Euro","Avrupa"],["Portekiz","pt","351","Euro","Avrupa"],["İngiltere","uk","44","Sterlin","Avrupa"],["İrlanda","ie","353","Euro","Avrupa"],["Hollanda","nl","31","Euro","Avrupa"],["Belçika","be","32","Euro","Avrupa"],["Lüksemburg","lu","352","Euro","Avrupa"],["İsviçre","ch","41","İsviçre frangı","Avrupa"],["Avusturya","at","43","Euro","Avrupa"],["Polonya","pl","48","Zloti","Avrupa"],["Çekya","cz","420","Çek korunası","Avrupa"],["Slovakya","sk","421","Euro","Avrupa"],["Macaristan","hu","36","Forint","Avrupa"],["Romanya","ro","40","Rumen leyi","Avrupa"],["Bulgaristan","bg","359","Euro","Avrupa"],["Yunanistan","gr","30","Euro","Avrupa"],["Arnavutluk","al","355","Lek","Avrupa"],["Sırbistan","rs","381","Sırp dinarı","Avrupa"],["Hırvatistan","hr","385","Euro","Avrupa"],["Slovenya","si","386","Euro","Avrupa"],["Bosna Hersek","ba","387","Konvertibl mark","Avrupa"],["Karadağ","me","382","Euro","Avrupa"],["Kuzey Makedonya","mk","389","Makedon dinarı","Avrupa"],["Kosova","xk (resmî olmayan)","383","Euro","Avrupa"],["Ukrayna","ua","380","Grivna","Avrupa"],["Belarus","by","375","Belarus rublesi","Avrupa"],["Rusya","ru","7","Rus rublesi","Avrupa ve Asya"],["Moldova","md","373","Moldova leyi","Avrupa"],["Litvanya","lt","370","Euro","Avrupa"],["Letonya","lv","371","Euro","Avrupa"],["Estonya","ee","372","Euro","Avrupa"],["Finlandiya","fi","358","Euro","Avrupa"],["İsveç","se","46","İsveç kronu","Avrupa"],["Norveç","no","47","Norveç kronu","Avrupa"],["Danimarka","dk","45","Danimarka kronu","Avrupa"],["İzlanda","is","354","İzlanda kronası","Avrupa"],["Malta","mt","356","Euro","Avrupa"],["Kıbrıs","cy","357","Euro","Asya"],["Gürcistan","ge","995","Lari","Asya"],["Ermenistan","am","374","Dram","Asya"],["Azerbaycan","az","994","Azerbaycan manatı","Asya"],["Kazakistan","kz","7","Tenge","Asya"],["Özbekistan","uz","998","Özbek somu","Asya"],["Türkmenistan","tm","993","Türkmen manatı","Asya"],["Kırgızistan","kg","996","Kırgız somu","Asya"],["Tacikistan","tj","992","Somoni","Asya"],["Afganistan","af","93","Afgani","Asya"],["Pakistan","pk","92","Pakistan rupisi","Asya"],["Hindistan","in","91","Hindistan rupisi","Asya"],["Bangladeş","bd","880","Taka","Asya"],["Nepal","np","977","Nepal rupisi","Asya"],["Bhutan","bt","975","Ngultrum","Asya"],["Maldivler","mv","960","Rufiyaa","Asya"],["Çin","cn","86","Yuan","Asya"],["Japonya","jp","81","Yen","Asya"],["Güney Kore","kr","82","Güney Kore wonu","Asya"],["Kuzey Kore","kp","850","Kuzey Kore wonu","Asya"],["Moğolistan","mn","976","Tugrik","Asya"],["Vietnam","vn","84","Dong","Asya"],["Laos","la","856","Kip","Asya"],["Kamboçya","kh","855","Riel","Asya"],["Tayland","th","66","Baht","Asya"],["Malezya","my","60","Ringgit","Asya"],["Singapur","sg","65","Singapur doları","Asya"],["Endonezya","id","62","Endonezya rupisi","Asya"],["Filipinler","ph","63","Filipin pesosu","Asya"],["İran","ir","98","İran riyali","Asya"],["Irak","iq","964","Irak dinarı","Asya"],["Suriye","sy","963","Suriye lirası","Asya"],["Lübnan","lb","961","Lübnan lirası","Asya"],["Ürdün","jo","962","Ürdün dinarı","Asya"],["Suudi Arabistan","sa","966","Suudi riyali","Asya"],["Yemen","ye","967","Yemen riyali","Asya"],["Umman","om","968","Umman riyali","Asya"],["Katar","qa","974","Katar riyali","Asya"],["Kuveyt","kw","965","Kuveyt dinarı","Asya"],["Bahreyn","bh","973","Bahreyn dinarı","Asya"],["Birleşik Arap Emirlikleri","ae","971","BAE dirhemi","Asya"],["Mısır","eg","20","Mısır lirası","Afrika (Sina Yarımadası Asya'da)"],["Libya","ly","218","Libya dinarı","Afrika"],["Tunus","tn","216","Tunus dinarı","Afrika"],["Cezayir","dz","213","Cezayir dinarı","Afrika"],["Fas","ma","212","Fas dirhemi","Afrika"],["Sudan","sd","249","Sudan lirası","Afrika"],["Etiyopya","et","251","Birr","Afrika"],["Somali","so","252","Somali şilini","Afrika"],["Kenya","ke","254","Kenya şilini","Afrika"],["Uganda","ug","256","Uganda şilini","Afrika"],["Tanzanya","tz","255","Tanzanya şilini","Afrika"],["Nijerya","ng","234","Naira","Afrika"],["Gana","gh","233","Cedi","Afrika"],["Senegal","sn","221","Batı Afrika CFA frangı","Afrika"],["Mali","ml","223","Batı Afrika CFA frangı","Afrika"],["Nijer","ne","227","Batı Afrika CFA frangı","Afrika"],["Çad","td","235","Orta Afrika CFA frangı","Afrika"],["Kamerun","cm","237","Orta Afrika CFA frangı","Afrika"],["Angola","ao","244","Kwanza","Afrika"],["Zambiya","zm","260","Zambiya kvaçası","Afrika"],["Zimbabve","zw","263","Zimbabve altını (ZiG)","Afrika"],["Mozambik","mz","258","Metikal","Afrika"],["Madagaskar","mg","261","Ariary","Afrika"],["ABD","us","1","ABD doları","Kuzey Amerika"],["Kanada","ca","1","Kanada doları","Kuzey Amerika"],["Meksika","mx","52","Meksika pesosu","Kuzey Amerika"],["Küba","cu","53","Küba pesosu","Kuzey Amerika"],["Jamaika","jm","1-876","Jamaika doları","Kuzey Amerika"],["Panama","pa","507","Balboa ve ABD doları","Kuzey Amerika"],["Kosta Rika","cr","506","Kosta Rika kolonu","Kuzey Amerika"],["Guatemala","gt","502","Quetzal","Kuzey Amerika"],["Honduras","hn","504","Lempira","Kuzey Amerika"],["Nikaragua","ni","505","Córdoba","Kuzey Amerika"],["Kolombiya","co","57","Kolombiya pesosu","Güney Amerika"],["Venezuela","ve","58","Bolivar","Güney Amerika"],["Ekvador","ec","593","ABD doları","Güney Amerika"],["Peru","pe","51","Sol","Güney Amerika"],["Brezilya","br","55","Real","Güney Amerika"],["Paraguay","py","595","Guarani","Güney Amerika"],["Uruguay","uy","598","Uruguay pesosu","Güney Amerika"],["Arjantin","ar","54","Arjantin pesosu","Güney Amerika"],["Şili","cl","56","Şili pesosu","Güney Amerika"],["Avustralya","au","61","Avustralya doları","Okyanusya"],["Yeni Zelanda","nz","64","Yeni Zelanda doları","Okyanusya"]];
+const AREA="322 416 272 472 358 312 242 466 256 266 228 426 434 374 248 224 286 376 364 258 412 284 424 446 442 222 342 454 456 438 326 246 324 212/216 232 474 366 352 288 386 262 332 274 422 236 344 482 252 436 384 388 452 464 264 362 484 368 346 282 356 462 428 414 276 432 354 372 382 458 338 318 488 486 378 478 476 226 370 348 328 380".split(' '), REGION=["Akdeniz", "Güneydoğu Anadolu", "Ege", "Doğu Anadolu", "Karadeniz", "İç Anadolu", "Akdeniz", "Karadeniz", "Ege", "Marmara", "Marmara", "Doğu Anadolu", "Doğu Anadolu", "Karadeniz", "Akdeniz", "Marmara", "Marmara", "İç Anadolu", "Karadeniz", "Ege", "Güneydoğu Anadolu", "Marmara", "Doğu Anadolu", "Doğu Anadolu", "Doğu Anadolu", "İç Anadolu", "Güneydoğu Anadolu", "Karadeniz", "Karadeniz", "Doğu Anadolu", "Akdeniz", "Akdeniz", "Akdeniz", "Marmara", "Ege", "Doğu Anadolu", "Karadeniz", "İç Anadolu", "Marmara", "İç Anadolu", "Marmara", "İç Anadolu", "Ege", "Doğu Anadolu", "Ege", "Akdeniz", "Güneydoğu Anadolu", "Ege", "Doğu Anadolu", "İç Anadolu", "İç Anadolu", "Karadeniz", "Karadeniz", "Marmara", "Karadeniz", "Güneydoğu Anadolu", "Karadeniz", "İç Anadolu", "Marmara", "Karadeniz", "Karadeniz", "Doğu Anadolu", "Güneydoğu Anadolu", "Ege", "Doğu Anadolu", "İç Anadolu", "Karadeniz", "İç Anadolu", "Karadeniz", "İç Anadolu", "İç Anadolu", "Güneydoğu Anadolu", "Güneydoğu Anadolu", "Karadeniz", "Doğu Anadolu", "Doğu Anadolu", "Marmara", "Karadeniz", "Güneydoğu Anadolu", "Akdeniz", "Karadeniz"];
+function extra2(f){
+  let m;
+  if((m=f.match(/^(.+?) hangi ulkenin baskenti(?:dir)?$/))){const c=CAPITALS.find(x=>key(x[1])===m[1]);if(c){say(`${c[1]}, ${c[0]} ülkesinin başkenti.`);return true}}
+  if((m=f.match(/^(.+?) (telefon kodu|ulke kodu|internet uzantisi|para birimi|hangi kitada)(?: ne)?$/))){
+    const c=lookup(COUNTRIES,m[1],x=>x[0]);if(c){
+      say(m[2]==='para birimi'?`${c[0]} para birimi: ${c[3]}`:m[2]==='internet uzantisi'?`${c[0]} internet uzantısı: .${c[1]}`:m[2]==='hangi kitada'?`${c[0]} kıtası: ${c[4]}`:`${c[0]} telefon kodu: +${c[2]}`);return true}}
+  if((m=f.match(/^(.+?) (alan kodu|hangi bolgede|bolgesi)(?: ne)?$/))){const il=lookup(PLATES,m[1],x=>x);if(il){const i=PLATES.indexOf(il);
+      say(m[2]==='alan kodu'?`${il} alan kodu: 0${AREA[i].replace('/',' veya 0')}`:`${il}: ${REGION[i]} Bölgesi`);return true}}
+  if((m=f.match(/^(.+?) atom numarasi(?: kac| ne)?$/))){const e=lookup(ELEMENTS,m[1],x=>x[0]);if(e){say(`${e[0]} atom numarası: ${ELEMENTS.indexOf(e)+1}`);return true}}
+  if((m=f.match(/^(\d{1,3}) numarali element(?: ne| hangisi)?$/))&&ELEMENTS[m[1]-1]){const e=ELEMENTS[m[1]-1];say(`${+m[1]} numaralı element: ${e[0]} (${e[1]})`);return true}
+  return false;
+}
+
+/* Genel komutlar: sayı, matematik, tarih ve alışveriş hesapları */
+const ONES=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],TENS=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
+function words(n){
+  if(n===0)return 'sıfır';
+  const three=x=>[x>=100?(x>=200?ONES[Math.floor(x/100)]+' ':'')+'yüz':'',TENS[Math.floor(x/10)%10],ONES[x%10]].filter(Boolean).join(' ');
+  const out=[];for(const [v,name] of [[1e9,'milyar'],[1e6,'milyon'],[1e3,'bin'],[1,'']]){const q=Math.floor(n/v)%1000;if(q)out.push(v===1e3&&q===1?'bin':(three(q)+' '+name).trim())}
+  return out.join(' ');
+}
+const ROMAN=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+const toRoman=n=>ROMAN.reduce((s,[v,r])=>{while(n>=v){s+=r;n-=v}return s},'');
+const fromRoman=r=>{let n=0,s=r.toUpperCase();for(const [v,x] of ROMAN)while(s.startsWith(x)){n+=v;s=s.slice(x.length)}return !s&&toRoman(n)===r.toUpperCase()?n:null};
+const longDate=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
+const parseDate=(d,m,y)=>{const x=new Date(+y,m-1,+d);return x.getFullYear()===+y&&x.getMonth()===m-1&&x.getDate()===+d?x:null};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const money=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2});
+function extra3(f){
+  let m;const done=t=>{say(t);return true};
+  if((m=f.match(/^(\d{1,4})(?:'?l[ae]r)? carpim tablosu$/)))return done(Array.from({length:10},(_,i)=>`${m[1]} x ${i+1} = ${m[1]*(i+1)}`).join('\n'));
+  if((m=f.match(/^(\d{1,12}) asal (?:mi|sayi mi)$/))){const n=+m[1];let p=n>1;for(let i=2;i*i<=n&&p;i++)if(n%i===0)p=false;return done(`${n} ${p?'asal bir sayıdır.':'asal değildir.'}`)}
+  if((m=f.match(/^(\d{1,12}) tek mi(?: cift mi)?$|^(\d{1,12}) cift mi$/))){const n=+(m[1]||m[2]);return done(`${n} ${n%2?'tek':'çift'} sayıdır.`)}
+  if((m=f.match(/^(\d{1,12})(?:'?[a-z]{1,3})? (karekoku|karesi|kupu)(?: kac)?$/))){const n=+m[1];return done(m[2]==='karekoku'?`${n} karekökü: ${tr(Math.sqrt(n))}`:m[2]==='karesi'?`${n} karesi: ${BigInt(n)**2n}`:`${n} küpü: ${BigInt(n)**3n}`)}
+  if((m=f.match(/^(\d{1,3}) faktoriyel$/))&&+m[1]<=100){let r=1n;for(let i=2n;i<=BigInt(m[1]);i++)r*=i;return done(`${m[1]}! = ${r}`)}
+  if((m=f.match(/^(\d{1,9}) (?:ve |ile )?(\d{1,9}) (ebob|ekok)(?:u)?$/))){const a=+m[1],b=+m[2];if(!a||!b)return done('Sayılar sıfırdan büyük olmalı.');const g=gcd(a,b);return done(m[3]==='ebob'?`EBOB: ${g}`:`EKOK: ${BigInt(a)/BigInt(g)*BigInt(b)}`)}
+  if((m=f.match(/^(\d{1,12}) (?:yaziyla|okunusu|nasil okunur)$/)))return done(`${m[1]}: ${words(+m[1])}`);
+  if((m=f.match(/^(\d{1,4}) roma(?: rakami(?:yla)?)?$/))&&+m[1]>0&&+m[1]<4000)return done(`${m[1]} = ${toRoman(+m[1])}`);
+  if((m=f.match(/^roma ([ivxlcdm]{1,15})(?: kac)?$/))){const n=fromRoman(m[1]);return done(n?`${m[1].toUpperCase()} = ${n}`:'Bu geçerli bir Roma rakamı değil.')}
+  if((m=f.match(/^(\d{1,12}) (ikilik|onaltilik|sekizlik)$/))){const b={ikilik:2,sekizlik:8,onaltilik:16}[m[2]];return done(`${m[1]} ${{2:'ikilik',8:'sekizlik',16:'onaltılık'}[b]}: ${(+m[1]).toString(b).toUpperCase()}`)}
+  if((m=f.match(/^(\d{1,5}) (gun|hafta) (sonra|once)(?: hangi gun| ne)?$/))){const d=new Date();d.setDate(d.getDate()+(m[3]==='sonra'?1:-1)*m[1]*(m[2]==='hafta'?7:1));return done(longDate(d))}
+  if((m=f.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4}) (hangi gun|kac gun kaldi|kac gun oldu)$/))){
+    const d=parseDate(m[1],+m[2],m[3]);if(!d)return done('Böyle bir tarih yok.');
+    if(m[4]==='hangi gun')return done(longDate(d));
+    const t=new Date();t.setHours(0,0,0,0);const n=Math.round((d-t)/864e5);
+    return done(n===0?'O gün bugün.':n>0?`${n} gün kaldı.`:`${-n} gün oldu.`)}
+  if((m=f.match(/^(\d{1,3}) ile (\d{1,6}) arasi(?:nda)?(?: rastgele)? sayi(?: tut| sec)?$/))){const a=+m[1],b=+m[2];if(a>b)return done('İlk sayı küçük olmalı.');return done(`Sayı: ${a+Math.floor(Math.random()*(b-a+1))}`)}
+  if((m=f.match(/^(\d{1,9}(?:[.,]\d{1,2})?)(?: ?tl| lira(?:dan)?)? yuzde (\d{1,2}) (indirim(?:li)?|kdv(?:li)?|zam(?:li)?)$/))){
+    const v=+m[1].replace(',','.'),r=+m[2]/100,down=m[3].startsWith('indirim');
+    return done(`${m[3].startsWith('kdv')?'KDV dahil':down?'İndirimli':'Zamlı'} tutar: ${money(v*(down?1-r:1+r))} TL (fark ${money(v*r)} TL)`)}
+  return false;
+}
+
+/* Listeler, harcama, sayaçlar, not arama, doğum günü, şifre, döviz, oyunlar */
+const KV=(()=>{
+  const local={get:async k=>JSON.parse(localStorage.getItem('maya-'+k)||'[]'),set:async(k,v)=>localStorage.setItem('maya-'+k,JSON.stringify(v))};
+  
+  return async()=>local;
+})();
+const loadList=async k=>(await KV()).get(k), saveList=async(k,v)=>(await KV()).set(k,v);
+const tl=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL';
+const clock=ms=>{const s=Math.max(0,Math.round(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+let watch=null, countdown=null, secret=null;
+const CUR={dolar:'USD',usd:'USD',euro:'EUR',avro:'EUR',eur:'EUR',sterlin:'GBP',gbp:'GBP',tl:'TRY',lira:'TRY',try:'TRY',yen:'JPY',frank:'CHF',chf:'CHF'};
+function nextBirthday(day,month){const t=new Date();t.setHours(0,0,0,0);let d=new Date(t.getFullYear(),month-1,day);if(d<t)d=new Date(t.getFullYear()+1,month-1,day);return Math.round((d-t)/864e5)}
+function password(n){
+  const set='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%*?',limit=256-256%set.length,out=[];
+  const b=new Uint8Array(1);while(out.length<n){crypto.getRandomValues(b);if(b[0]<limit)out.push(set[b[0]%set.length])}return out.join('');
+}
+async function listCommands(f,part,m,name,title){
+  const items=await loadList(name);
+  const show=()=>say(items.length?title+':\n'+items.map((x,i)=>`${i+1}. ${x.done?'✓':'○'} ${x.text}`).join('\n'):title+' boş.');
+  if(m.add!==undefined){items.push({text:m.add.slice(0,200),done:false});await saveList(name,items);return say(`Ekledim: ${m.add}`)}
+  if(m.clear){await saveList(name,[]);return say(title+' temizlendi.')}
+  if(m.index!==undefined){const x=items[m.index-1];if(!x)return say('Bu numarada bir kayıt yok.');
+    if(m.remove)items.splice(m.index-1,1);else x.done=true;await saveList(name,items);return say((m.remove?'Sildim: ':'İşaretledim: ')+x.text)}
+  show();
+}
+async function extra4(text,f){
+  let m;const part=i=>text.slice(i[0],i[1]);
+  /* yapılacaklar ve alışveriş */
+  const lists=[['todo','Yapılacaklar','yapilacak(?:lar)?(?: listesi)?','yapilacak(?:lara)? ekle','yapil(?:di|acaklardan sil)'],['shop','Alışveriş listesi','alisveris(?: listesi)?','alisveris(?:e| listesine) ekle','alindi|alisveristen sil']];
+  for(const [name,title,base,add,mark] of lists){
+    if((m=new RegExp(`^(?:${add})\\s*:?\\s+(.+)$`,'d').exec(f)))return await listCommands(f,part,{add:part(m.indices[1])},name,title),true;
+    if((m=f.match(new RegExp(`^(${mark}) (\\d{1,3})$`))))return await listCommands(f,part,{index:+m[2],remove:/sil/.test(m[1])},name,title),true;
+    if((m=f.match(new RegExp(`^${base.replace('yapilacak(?:lar)?','yapilacak')} sil (\\d{1,3})$`))))return await listCommands(f,part,{index:+m[1],remove:true},name,title),true;
+    if(new RegExp(`^(?:${base})(?:ni|i)? temizle$|^yapilacaklari temizle$`.replace('|^yapilacaklari temizle$',name==='todo'?'|^yapilacaklari temizle$':'')).test(f))return await listCommands(f,part,{clear:true},name,title),true;
+    if(new RegExp(`^(?:${base})$`).test(f))return await listCommands(f,part,{},name,title),true;
+  }
+  /* harcama */
+  if((m=/^harcama\s*:?\s+(.+?) (\d{1,9}(?:[.,]\d{1,2})?)(?: ?tl| lira)?$/d.exec(f))||(m=/^([a-z]+(?: [a-z]+){0,2}) (\d{1,9}(?:[.,]\d{1,2})?) ?(?:tl|lira)$/d.exec(f))){
+    const items=await loadList('spend'),what=part(m.indices[1]).slice(0,60),amount=+m[2].replace(',','.');
+    items.push({what,amount,at:Date.now()});await saveList('spend',items);say(`Harcamayı yazdım: ${what}, ${tl(amount)}`);return true}
+  if(/^harcamalar(?:im)?$|^bu ay(?:ki)? harcama(?:lar)?$/.test(f)){
+    const now=new Date(),items=(await loadList('spend')).filter(x=>{const d=new Date(x.at);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()});
+    say(items.length?'Bu ayki harcamalar:\n'+items.slice(-30).map(x=>`${new Date(x.at).toLocaleDateString('tr-TR')} ${x.what}: ${tl(x.amount)}`).join('\n')+`\nToplam: ${tl(items.reduce((s,x)=>s+x.amount,0))}`:'Bu ay harcama kaydı yok.');return true}
+  if(/^son harcamayi sil$/.test(f)){const items=await loadList('spend'),x=items.pop();if(x)await saveList('spend',items);say(x?`Sildim: ${x.what}, ${tl(x.amount)}`:'Silinecek harcama yok.');return true}
+  /* kronometre ve geri sayım */
+  if(/^kronometre(?: baslat)?$/.test(f)){if(watch){say("Kronometre zaten çalışıyor. 'kronometre durdur' yazın.");return true}
+    const start=Date.now(),box=say('⏱ 00:00:00');watch={start,box,id:setInterval(()=>box.textContent='⏱ '+clock(Date.now()-start),500)};return true}
+  if(/^kronometre(?:yi)? (?:durdur|bitir)$/.test(f)){if(!watch){say('Çalışan kronometre yok.');return true}
+    clearInterval(watch.id);const d=clock(Date.now()-watch.start);watch.box.textContent='⏱ '+d;watch=null;say('Süre: '+d);return true}
+  if((m=f.match(/^geri sayim (\d{1,4}) (saniye|dakika|saat)$/))){
+    const ms=m[1]*{saniye:1,dakika:60,saat:3600}[m[2]]*1000;if(!ms||ms>864e5){say('1 saniye ile 24 saat arasında olmalı.');return true}
+    if(countdown)clearInterval(countdown);const end=Date.now()+ms,box=say('⏳ '+clock(ms));
+    countdown=setInterval(()=>{const left=end-Date.now();box.textContent='⏳ '+clock(left);if(left<=0){clearInterval(countdown);countdown=null;say('⏰ Süre doldu efendim.');buzz([400,200,400])}},500);return true}
+  if(/^geri sayimi (?:durdur|iptal(?: et)?)$/.test(f)){if(countdown){clearInterval(countdown);countdown=null;say('Geri sayımı durdurdum.')}else say('Çalışan geri sayım yok.');return true}
+  /* not arama ve silme */
+  if((m=/^notlarda ara\s*:?\s+(.+)$/d.exec(f))){const q=m[1],found=(await (await store).last(200)).filter(n=>fold(n.text).includes(q));
+    say(found.length?found.map(n=>n.text).join('\n'):'Eşleşen not bulamadım.');return true}
+  if(/^son notu sil$/.test(f)){const s=await store,x=(await s.last(1))[0];if(x)await s.remove(x.at);say(x?'Sildim: '+x.text:'Silinecek not yok.');return true}
+  /* doğum günü */
+  if((m=/^dogum gunu ekle\s*:?\s+(.+?) (\d{1,2})[./](\d{1,2})$/d.exec(f))){
+    const d=+m[2],mo=+m[3],x=new Date(2028,mo-1,d);if(x.getDate()!==d||x.getMonth()!==mo-1){say('Böyle bir tarih yok.');return true}
+    const items=await loadList('birthdays');items.push({name:part(m.indices[1]).slice(0,60),d,mo});await saveList('birthdays',items);say(`Kaydettim. ${nextBirthday(d,mo)} gün kaldı.`);return true}
+  if(/^dogum gunleri$/.test(f)){const items=(await loadList('birthdays')).map(x=>({...x,left:nextBirthday(x.d,x.mo)})).sort((a,b)=>a.left-b.left);
+    say(items.length?items.map(x=>`${x.name}: ${x.d}.${x.mo} (${x.left?x.left+' gün kaldı':'bugün 🎂'})`).join('\n'):'Kayıtlı doğum günü yok.');return true}
+  if(/^son dogum gununu sil$/.test(f)){const items=await loadList('birthdays'),x=items.pop();if(x)await saveList('birthdays',items);say(x?'Sildim: '+x.name:'Silinecek kayıt yok.');return true}
+  /* şifre */
+  if((m=f.match(/^sifre uret(?: (\d{1,2}))?$/))){const n=Math.min(64,Math.max(8,+m[1]||16));say(password(n));return true}
+  /* döviz */
+  if((m=f.match(/^(?:(\d{1,9}(?:[.,]\d+)?) )?(dolar|usd|euro|avro|eur|sterlin|gbp|tl|lira|try|yen|frank|chf)(?: kac (dolar|usd|euro|avro|eur|sterlin|gbp|tl|lira|try|yen|frank|chf)| kuru| kac para| ne kadar)$/))){
+    const amount=m[1]?+m[1].replace(',','.'):1,from=CUR[m[2]],to=CUR[m[3]]||'TRY';
+    if(from===to){say('Aynı para birimini seçtiniz.');return true}
+    await currency(amount,from,to);return true}
+  /* oyunlar */
+  if(/^sayi tahmin(?: oyunu)?$/.test(f)){secret={n:1+Math.floor(Math.random()*100),tries:0};say('1 ile 100 arasında bir sayı tuttum. Tahmin edin! Bırakmak için: oyunu bitir');return true}
+  if(secret&&/^\d{1,3}$/.test(f)){secret.tries++;const g=+f;if(g===secret.n){say(`Bildiniz! ${secret.tries} denemede.`);secret=null}else say(g<secret.n?'Daha büyük.':'Daha küçük.');return true}
+  if(/^oyunu bitir$/.test(f)){say(secret?`Oyun bitti. Sayı ${secret.n} idi.`:'Açık oyun yok.');secret=null;return true}
+  if((m=f.match(/^(tas|kagit|makas)$/))){const all=['tas','kagit','makas'],names={tas:'Taş',kagit:'Kâğıt',makas:'Makas'},mine=all[Math.floor(Math.random()*3)];
+    const r=mine===m[1]?'Berabere.':(all.indexOf(m[1])-all.indexOf(mine)+3)%3===1?'Siz kazandınız!':'Ben kazandım.';say(`Ben: ${names[mine]}. ${r}`);return true}
+  return false;
+}
+async function currency(amount,from,to){
+  try{const r=await getJSON(`https://api.frankfurter.dev/v2/rate/${from}/${to}`);if(!r.rate)throw new Error('kur yok');
+    say(`${amount.toLocaleString('tr-TR')} ${from} = ${(amount*r.rate).toLocaleString('tr-TR',{maximumFractionDigits:2})} ${to} (${r.date||'güncel'}, Frankfurter; yaklaşık kur)`)}
+  catch(e){say('Kuru alamadım. İnternetinizi kontrol edin.')}
+}
+
+/* Telefon: arama, mesaj, rehber, konum, paylaşım, pil */
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const digits=n=>n.replace(/[^\d+]/g,'');
+const intl=n=>{const d=digits(n);return d.startsWith('+')?d.slice(1):d.startsWith('00')?d.slice(2):d.startsWith('0')?'9'+d:d.length===10?'90'+d:d};
+const callLink=(who,n)=>say(`${who} aramak için dokunun:`,false,['📞 Ara','tel:'+digits(n)]);
+function msgLink(kind,who,n,body){
+  if(kind==='whatsapp')say(`${who} için WhatsApp mesajı hazır:`,false,['WhatsApp\'ta aç',`https://wa.me/${intl(n)}${body?'?text='+encodeURIComponent(body):''}`]);
+  else say(`${who} için mesaj hazır:`,false,['✉️ Mesajı aç','sms:'+digits(n)+(body?(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body):'')]);
+}
+const PHONE='(\\+?\\d[\\d ()-]{2,18}\\d)';
+async function extra5(text,f){
+  let m;const part=i=>text.slice(i[0],i[1]);
+  if((m=new RegExp(`^(?:kisi|numara) ekle\\s*:?\\s+(.+?) ${PHONE}$`,'d').exec(f))){
+    const name=part(m.indices[1]).slice(0,40),list=(await loadList('people')).filter(p=>fold(p.name)!==fold(name));
+    list.push({name,no:m[2]});await saveList('people',list);say(`Kaydettim: ${name}. Artık '${name} ara' yazabilirsiniz.`);return true}
+  if(/^(?:kisiler|kisilerim)$/.test(f)){const list=await loadList('people');say(list.length?list.map(p=>`${p.name}: ${p.no}`).join('\n'):"Kayıtlı kişi yok. Örnek: kişi ekle: Asel 0532 123 45 67");return true}
+  if((m=f.match(/^(?:kisi|numara) sil\s*:?\s+(.+)$/))){const list=await loadList('people'),rest=list.filter(p=>fold(p.name)!==m[1]);
+    if(rest.length===list.length)say('Bu isimde bir kişi yok.');else{await saveList('people',rest);say('Kişiyi sildim.')}return true}
+  if((m=f.match(new RegExp(`^ara ${PHONE}$`))||f.match(new RegExp(`^${PHONE}(?:'?[a-z]{1,2})? ara$`)))){callLink(m[1],m[1]);return true}
+  if((m=new RegExp(`^(mesaj|sms|whatsapp) ${PHONE}\\s*:?\\s*(.*)$`,'d').exec(f))){msgLink(m[1],m[2],m[2],part(m.indices[3]));return true}
+  if(/ ara$| (?:mesaj|sms|whatsapp)\b/.test(f)){
+    for(const p of await loadList('people')){const n=esc(fold(p.name));
+      if(new RegExp(`^${n}(?:['’]?(?:yi|yu|ni|nu|i|u))? ara$`).test(f)){callLink(p.name,p.no);return true}
+      if((m=new RegExp(`^${n}(?:['’]?(?:ye|ya|ne|na|e|a))? (mesaj|sms|whatsapp)(?: (?:at|gonder|yaz))?(?:\\s*:?\\s+|\\s*:\\s*|$)(.*)$`,'d').exec(f))){msgLink(m[1],p.name,p.no,part(m.indices[2]));return true}
+    }
+  }
+  if(/^rehber(?:i ac|den sec|den ara)?$/.test(f)){
+    if(!navigator.contacts?.select){say("Bu telefon rehbere erişime izin vermiyor. 'kişi ekle: Asel 0532 123 45 67' yazarak Maya'ya kaydedin.");return true}
+    try{const [c]=await navigator.contacts.select(['name','tel']),no=c?.tel?.[0];
+      if(!no)say('Numara seçilmedi.');else{const who=c.name?.[0]||no;callLink(who,no);msgLink('whatsapp',who,no,'')}}
+    catch(e){say("Rehber açılamadı. 'rehber' yazıp Gönder'e basarak deneyin.")}
+    return true}
+  if(/^(?:konumum|neredeyim|konumumu (?:goster|gonder|paylas))$/.test(f)){
+    if(!navigator.geolocation){say('Bu telefonda konum kullanılamıyor.');return true}
+    navigator.geolocation.getCurrentPosition(({coords:c})=>{const url=`https://www.google.com/maps?q=${c.latitude.toFixed(5)},${c.longitude.toFixed(5)}`;
+      say('Konumunuz bulundu:',false,['Haritada aç',url]);say('Konumu WhatsApp ile gönderebilirsiniz:',false,['Konumu gönder','https://wa.me/?text='+encodeURIComponent(url)])},
+      ()=>say('Konum alınamadı. Konum iznini ve telefonun konum ayarını açın.'),{timeout:15000});return true}
+  if((m=f.match(/^(?:en )?yakin(?:daki|imdaki)? (.{2,40})$/))){say('Haritada görmek için dokunun:',false,['Haritada aç',search('https://www.google.com/maps/search/',m[1]+' yakınımda')]);return true}
+  if(/^(?:pil|sarj)(?: durumu| kac| yuzde kac)?$/.test(f)){
+    if(!navigator.getBattery){say('Bu telefon pil bilgisini paylaşmıyor (iPhone paylaşmaz).');return true}
+    const b=await navigator.getBattery();say(`Pil yüzde ${Math.round(b.level*100)}${b.charging?', şarj oluyor':''}.`);return true}
+  if(/^internet (?:var mi|durumu)$/.test(f)){say(navigator.onLine?'İnternet bağlantısı var görünüyor.':'İnternet yok.');return true}
+  if(/^titret$/.test(f)){say(buzz(600)?'Titrettim.':'Bu telefon titreşime izin vermiyor.');return true}
+  if((m=/^paylas\s*:?\s+(.+)$/d.exec(f))){
+    if(!navigator.share){say('Bu tarayıcı paylaşımı desteklemiyor.');return true}
+    try{await navigator.share({text:part(m.indices[1])})}catch(e){if(e.name!=='AbortError')say("Paylaşım açılamadı. Yazarak tekrar deneyin.")}
+    return true}
+  return false;
+}
+
+/* Eğlence: sihirli küre, şans kurabiyesi, çark, bilmece, köpeği sevme */
+const BALL=['Kesinlikle evet.','Görünüşe göre evet.','Büyük ihtimalle.','Bence olur.','Şimdi söylemek zor.','Biraz sonra tekrar sorun.','Pek sanmıyorum.','Hayır gibi görünüyor.','Kesinlikle hayır.','İçinizden geçen cevap doğru.'];
+const COOKIE=['Bugün küçük bir sürpriz sizi gülümsetecek.','Ertelediğiniz iş sandığınızdan kolay çıkacak.','Uzun zamandır konuşmadığınız birini arayın.','Sabrınızın karşılığını yakında göreceksiniz.','Bugün söylediğiniz güzel bir söz size geri dönecek.','Yeni bir şey denemek için iyi bir gün.','Bir bardak çay molası fikrinizi açacak.','Sevdiğiniz birinden güzel bir haber gelebilir.','Küçük bir iyilik gününüzü güzelleştirecek.','Cesur davranın, gerisi gelir.'];
+const RIDDLES=[['Benim dişlerim var ama ısırmam. Saçınızı düzeltirim. Ben neyim?','tarak'],['Ne kadar çok alırsanız o kadar büyürüm. Ben neyim?','cukur'],['Kanadım yok uçarım, gözüm yok ağlarım. Ben neyim?','bulut'],['Sizindir ama en çok başkaları kullanır. Nedir?','isim'],['Akrebi vardır sokmaz, yelkovanı vardır savurmaz. Nedir?','saat'],['Her sabah size bakar ama sizi hatırlamaz. Nedir?','ayna'],['Islandıkça küçülür. Nedir?','sabun'],['Tuşları vardır ama kapı açmaz. Nedir?','piyano']];
+const SHOW={cukur:'çukur'};
+let riddle=null;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function show(text,cls,fill,ms=1200){
+  const box=say(text);
+  if(typeof matchMedia!=='function'||!box.classList)return box;
+  const el=document.createElement('span');el.className='fx '+cls;el.setAttribute('aria-hidden','true');fill(el);
+  box.classList.add('game');box.prepend(el);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){box.classList.add('rolling');
+    setTimeout(()=>{box.classList.remove('rolling');box.classList.add('done');buzz(40);log.scrollTop=log.scrollHeight},ms)}
+  log.scrollTop=log.scrollHeight;return box;
+}
+function extra6(text,f){
+  let m;
+  if(/^(?:sihirli kure|kureye sor)(?:\s*:?\s+.+)?$/.test(f)){show(pick(BALL),'ball',el=>el.textContent='🔮',1300);return true}
+  if(/^(?:sans kurabiyesi|kurabiye kir)$/.test(f)){show(pick(COOKIE),'cookie',el=>el.textContent='🥠');return true}
+  if((m=/^cark(?:i)?(?: cevir)?(?:\s*:\s*|\s+|$)(.*)$/d.exec(f))&&/^cark(?:i)? cevir|^cark$|^cark\s*:/.test(f)){
+    let list=text.slice(...m.indices[1]).split(/,| veya | ya da /).map(x=>x.trim()).filter(Boolean).slice(0,12);
+    if(list.length<2)list=['Döner','Pizza','Makarna','Köfte','Salata','Mantı'];
+    const win=pick(list);show(`Çark "${win.slice(0,60)}" dedi.`,'wheel',()=>{},1800);return true}
+  if(/^bilmece(?: sor)?$/.test(f)){riddle=pick(RIDDLES);show(riddle[0]+"\nTahmininizi 'bence ...' diye yazın ya da 'cevap' yazın.",'ask',el=>el.textContent='🤔',700);return true}
+  if(riddle){const a=SHOW[riddle[1]]||riddle[1];
+    const guess=f.replace(/^(?:bence|bu) /,'').replace(/ (?:mi|mu)$/,'');
+    if(guess===riddle[1]){riddle=null;show(`Doğru! Cevap: ${a}.`,'party',el=>el.textContent='🎉');return true}
+    if(f==='cevap'){riddle=null;say(`Cevap: ${a}.`);return true}
+    if(/^(?:bence|bu) \S+$|^\S+ (?:mi|mu)$/.test(f)){say("Değil. Tekrar deneyin ya da 'cevap' yazın.");return true}}
+  if(/^(?:kopegi sev|basini oksa|havla|mayayi sev)$/.test(f)){
+    const bark=f==='havla';
+    show(bark?'Hav hav!':'Kuyruğumu sallıyorum, efendim.','pup',el=>{const d=document.querySelector('.av svg');if(d)el.append(d.cloneNode(true));
+      for(let i=0;i<3;i++){const h=document.createElement('i');h.textContent=bark?'🎵':'❤️';el.append(h)}},1600);return true}
+  return false;
+}
+
+
+/* Futbol komutları: penaltı, maç skoru, bilgi, tahmin, takım kurma, kurayla 11 */
+const FOOTBALL_FACTS=[
+  "Futbolun modern kuralları 1863 yılında İngiltere'de (FA) yazıldı.",
+  "Bir futbol maçında oyuncular ortalama 10–12 km koşar.",
+  "Dünya Kupası'nı en çok kazanan ülke Brezilya'dır (5 kez).",
+  "Şampiyonlar Ligi'ni en çok kazanan kulüp Real Madrid'dir.",
+  "En hızlı kırmızı kart rekoru başlama düdüğünden sadece 2 saniye sonradır.",
+  "Bir futbol topu resmî maçlarda 410–450 gram ağırlığında olur.",
+  "Ofsayt kuralı ilk kez 1863'te tanımlandı, 1925'te büyük değişiklik geçirdi.",
+  "Penaltı noktası kale çizgisinden tam 11 metre (12 yarda) uzaklıktadır.",
+  "Dünya Kupası tarihinde en çok gol atan oyuncu Miroslav Klose'dir (16 gol).",
+  "Bir futbol sahasının standart genişliği 64–75 m, uzunluğu 100–110 m arasındadır."
+];
+const SQUAD_POS=['Kaleci','Sağ Bek','Stoper','Stoper','Sol Bek','Defansif Orta Saha','Orta Saha','10 Numara','Sağ Kanat','Sol Kanat','Forvet'];
+const SQUAD_POOL=['Kaleci (Kaptan)','Stoper (Duvar)','Hızlı Kanat','Oyun Kurucu','Bitirici Forvet','Presçi Orta Saha','Çizgi Beki','Genç Yetenek','Tecrübeli Lider','Uzaktan Şutçu','Duran Top Ustası'];
+function extra7(text,f){
+  let m;
+  if(/^(?:penalti(?: at)?|sut cek|sut)$/.test(f)){
+    const dirs=['sol üst köşeye','sağ üst köşeye','sol alt köşeye','sağ alt köşeye','ortaya (Panenka!)'];
+    const d=pick(dirs);
+    const goal=Math.random()<0.68;
+    const msg=goal?`⚽ GOOOLL! Topu ${d} gönderdiniz, kaleci çaresiz!`:`🧤 Kaleci kurtardı! Topu ${d} vurdunuz ama köşeyi doğru tahmin etti.`;
+    show(msg,'foot',el=>el.textContent='⚽',1000);
+    return true;
+  }
+  if(/^(?:mac skoru|skor uret|rastgele skor|skor)$/.test(f)){
+    const a=Math.floor(Math.random()*5), b=Math.floor(Math.random()*5);
+    show(`Maç skoru: ${a} - ${b}`,'pitch',el=>el.textContent='🏟️',900);
+    return true;
+  }
+  if(/^(?:futbol bilgisi|futbol trivia|ilginc futbol bilgisi)$/.test(f)){
+    say('⚽ '+pick(FOOTBALL_FACTS));
+    return true;
+  }
+  if((m=/^kim kazanir\s*:?\s*(.+?)\s*(?:-|vs|ve|ile)\s*(.+)$/d.exec(f))){
+    const t1=text.slice(...m.indices[1]).trim(), t2=text.slice(...m.indices[2]).trim();
+    const s1=Math.floor(Math.random()*4), s2=Math.floor(Math.random()*4);
+    const w=s1>s2?`${t1} kazanır!`:s2>s1?`${t2} kazanır!`:'Berabere biter!';
+    show(`${t1} ${s1} - ${s2} ${t2}\nTahmin: ${w}`,'foot',el=>el.textContent='⚽',1100);
+    return true;
+  }
+  if((m=/^takim kur\s*:?\s+(.+)$/d.exec(f))){
+    const names=text.slice(...m.indices[1]).split(/,| ve /).map(x=>x.trim()).filter(Boolean);
+    if(names.length<2){say('En az 2 isim yazın. Örnek: takım kur: Ali, Veli, Can, Efe');return true;}
+    const sh=[...names].sort(()=>Math.random()-0.5);
+    const mid=Math.ceil(sh.length/2);
+    const a=sh.slice(0,mid), b=sh.slice(mid);
+    say(`⚽ Takımlar hazır!\nA Takımı: ${a.join(', ')}\nB Takımı: ${b.join(', ')}`);
+    return true;
+  }
+  if(/^kurayla 11(?: kur)?$|^ilk 11 kur$/.test(f)){
+    const lines=SQUAD_POS.map((p,i)=>`${i+1}. ${p}: ${pick(SQUAD_POOL)}`);
+    say("📋 Günün Taktik 11'i:\n"+lines.join("\n"));
+    return true;
+  }
+  return false;
+}
+
+async function handle(raw){
+  let text=raw.normalize('NFC').trim(), f=fold(text), m;
+  const p=f.match(/^(hey )?maya[\s,:]+/);if(p){text=text.slice(p[0].length);f=f.slice(p[0].length)}
+  const end=f.replace(/[ .!?]+$/,'').length;text=text.slice(0,end);f=f.slice(0,end);
+  const part=i=>text.slice(i[0],i[1]);
+  const run=re=>(m=re.exec(f));
+  if(run(/^(yardim|komutlar)$/))return say(HELP);
+  if(run(/^(ayarlar|ayarlari ac)$/))return $('settings').showModal();
+  if(run(/^(karanlik tema|koyu tema|gece modu)$/))return (prefs.theme='dark',savePrefs(prefs),applyPrefs(),say('Karanlık tema açıldı efendim.'));
+  if(run(/^(acik tema|aydinlik tema|gunduz modu)$/))return (prefs.theme='light',savePrefs(prefs),applyPrefs(),say('Açık tema açıldı efendim.'));
+  if(run(/^(sistem tema|otomatik tema)$/))return (prefs.theme='system',savePrefs(prefs),applyPrefs(),say('Sistem teması seçildi efendim.'));
+
+  if(run(/^(saat|saat kac|saati soyle)$/))return say('Saat '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'.');
+  if(run(/^(tarih|bugunun tarihi( ne)?|bugun gunlerden ne)$/))return say('Bugün '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'})+'.');
+  if(run(/^(?:not al|not et|not ekle|not yaz)(?:\s*:\s*|\s+)(.+)$/d)||run(/^(.+?) diye not (?:al|et)$/d)){
+    const s=await store;await s.add({text:part(m.indices[1]).slice(0,2000),at:Date.now()});
+    return say('Notu kaydettim'+(s.cloud?'.':' (bu telefonda).'));
+  }
+  if(run(/^(?:son (\d{1,2}) not(?:u)?|notlar(?:i|imi)?) (?:oku|goster|listele)$|^notlarim$/)){
+    const list=await (await store).last(+(m[1]||5)||5);
+    return say(list.length?list.map(n=>'['+new Date(n.at).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'})+'] '+n.text).join('\n'):'Henüz kayıtlı not yok.');
+  }
+  if(run(/^(\d{1,4}) (saniye|dakika|saat) sonra (?:(?:bana )?hatirlat\s*:?\s*(.+)|(.+?) hatirlat)$/d)){
+    const sec=+m[1]*{saniye:1,dakika:60,saat:3600}[m[2]], what=part(m.indices[3]||m.indices[4]);
+    if(!sec||sec>86400)return say('En fazla 24 saat sonrasına kurabilirim.');
+    setTimeout(()=>{say('⏰ Hatırlatma: '+what);buzz([300,150,300])},sec*1000);
+    return say(`Tamam, ${m[1]} ${m[2]} sonra: ${what}. Bu sayfa açık ve ekranda kalmalı; kapanırsa hatırlatamam.`);
+  }
+  if(run(/^(\d+(?:[.,]\d+)?)(?:'?n?[iu]n)? yuzde (\d+(?:[.,]\d+)?)(?:'?[a-z]{1,3})?( kac( eder)?)?$/))
+    return say('Sonuç: '+tr(+m[1].replace(',','.')*+m[2].replace(',','.')/100));
+  if(run(/^hesapla (.+)$/)||run(/^(-?\d.*(?:[-+*\/x]|arti|eksi|carpi|bolu).*?\d)(?: kac(?: eder)?| ?=)?$/)){
+    const v=calc(m[1]);return say(v===null?'Bu işlemi yapamadım. Örnek: hesapla 12 çarpı 5':'Sonuç: '+tr(v));
+  }
+  if(run(/^(google|youtube)(?:'?d[ae])? (.+?) ara$/d)){
+    const base=m[1]==='google'?'https://www.google.com/search?q=':'https://www.youtube.com/results?search_query=';
+    return say('Aramayı açmak için dokunun:',false,['Sonuçları aç',search(base,part(m.indices[2]))]);
+  }
+  if(run(/^(?:bugun )?(?:(.+?)(?:'(?:da|de|ta|te))?(?: icin)? )??(?:hava durumu|hava nasil)$/d)){
+    const city=m[1]&&m[1]!=='bugun'?part(m.indices[1]):(prefs.city||'Adana');
+    return say(await weather(city));
+  }
+  if(run(/^(merhaba|selam)$/))return say('Merhaba efendim, nasıl yardımcı olabilirim?');
+  if(run(/^(nasilsin|naber)$/))return say('İyiyim, teşekkür ederim. Siz nasılsınız?');
+  if(run(/^(tesekkurler|tesekkur ederim|sagol|sag ol)$/))return say('Rica ederim efendim.');
+  if(run(/^yazi tura( at)?$/))return say(Math.random()<.5?'Yazı.':'Tura.');
+  if(run(/^zar at$/))return say('Zar: '+(1+Math.floor(Math.random()*6)));
+  if(extra7(text,f)||extra6(text,f)||await extra5(text,f)||await extra4(text,f)||extra3(f)||extra2(f)||extra(f))return;
+  say("Bunu anlayamadım. 'yardım' yazın.");
+}
+async function send(text){
+  if(!text.trim())return;
+  say(text,true);
+  try{await handle(text)}catch(e){say('Bir sorun oluştu, tekrar deneyin.')}
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();const t=q.value;q.value='';send(t)});
+$('chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')send(e.target.textContent)});
+const now=new Date(),hour=now.getHours();
+$('hi').textContent=(hour<6?'İyi geceler':hour<12?'Günaydın':hour<18?'İyi günler':'İyi akşamlar')+' efendim';
+$('day').textContent=now.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+$('home').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.dataset.c)});
+$('open').addEventListener('click',()=>$('menu').showModal());
+$('close').addEventListener('click',()=>$('menu').close());
+$('menu').addEventListener('click',e=>{if(e.target===$('menu'))$('menu').close()});
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('.row button');if(b){$('menu').close();send(b.textContent)}});
+$('clear').addEventListener('click',()=>{log.textContent='';say('Sohbeti temizledim efendim. Notlarınız duruyor.')});
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(Speech){const mic=$('mic'),rec=new Speech();let on=false;mic.hidden=false;rec.lang='tr-TR';
+  rec.onresult=e=>{const t=e.results[0][0].transcript;if(prefs.autoSend)send(t);else{q.value=t;q.focus();}};
+  rec.onstart=()=>{on=true;mic.setAttribute('aria-pressed','true')};
+  rec.onend=()=>{on=false;mic.setAttribute('aria-pressed','false')};
+  rec.onerror=e=>{if(e.error==='not-allowed')say('Mikrofon izni verilmedi. Klavyenizdeki mikrofonla da konuşabilirsiniz.')};
+  mic.addEventListener('click',()=>on?rec.stop():rec.start());
+}
+say("Merhaba efendim, ben Maya. Komutlar için sağ üstteki kare simgeye dokunun.");
+
+/* Ayarlar yönetimi (localStorage) */
+
+function applyPrefs(){
+  const root=document.documentElement;
+  if(prefs.theme==='system')root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme',prefs.theme);
+  if(prefs.font==='normal')root.removeAttribute('data-font');
+  else root.setAttribute('data-font',prefs.font);
+  const chips=$('chips');if(chips)chips.style.display=prefs.chips?'':'none';
+  document.querySelectorAll('[data-theme-val]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeVal===prefs.theme)));
+  document.querySelectorAll('[data-font-val]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fontVal===prefs.font)));
+  const tv=$('tglVib');if(tv)tv.setAttribute('aria-pressed',String(!!prefs.vib));
+  const tc=$('tglChips');if(tc)tc.setAttribute('aria-pressed',String(!!prefs.chips));
+  const tt=$('tglTts');if(tt)tt.setAttribute('aria-pressed',String(!!prefs.tts));
+  const ta=$('tglAutoSend');if(ta)ta.setAttribute('aria-pressed',String(!!prefs.autoSend));
+  const pn=$('prefName');if(pn&&document.activeElement!==pn)pn.value=prefs.name||'';
+  const pc=$('prefCity');if(pc&&document.activeElement!==pc)pc.value=prefs.city||'';
+  if(typeof applyLang==='function')applyLang();
+}
+
+/* Çoklu dil desteği (Türkçe + 15 yeni dil = 16 dil) */
+const I18N = {
+  tr:{ready:"Asistanınız hazır",placeholder:"Maya'ya yazın",settings:"Ayarlar",close:"Kapat",appearance:"Görünüm",theme:"Tema",themeDesc:"Karanlık, açık veya sistem teması",sys:"Sistem",light:"Açık",dark:"Karanlık",langTitle:"Dil",langDesc:"Arayüz ve asistan dili",font:"Yazı boyutu",fontDesc:"Sohbet ve menü yazı ölçeği",small:"Küçük",normal:"Normal",large:"Büyük",exp:"Deneyim",vib:"Titreşim",vibDesc:"Oyunlarda ve hatırlatmalarda dokunsal geri bildirim",chips:"Kısayol çubuğu",chipsDesc:"Yazma kutusunun üstündeki hızlı komutları göster",data:"Veri",reset:"Tüm notları ve listeleri sıfırla",hi:["İyi geceler","Günaydın","İyi günler","İyi akşamlar"],sir:"efendim",tiles:["Yapılacaklar","Alışveriş listesi","Bu ayki harcamalar","Hava durumu"],dir:"ltr",speech:"tr-TR",loc:"tr-TR",changed:"Dil Türkçe olarak güncellendi."},
+  en:{ready:"Your assistant is ready",placeholder:"Write to Maya",settings:"Settings",close:"Close",appearance:"Appearance",theme:"Theme",themeDesc:"Dark, light or system theme",sys:"System",light:"Light",dark:"Dark",langTitle:"Language",langDesc:"Interface and assistant language",font:"Font size",fontDesc:"Text scale for chat and menus",small:"Small",normal:"Normal",large:"Large",exp:"Experience",vib:"Vibration",vibDesc:"Haptic feedback in games and reminders",chips:"Shortcut bar",chipsDesc:"Show quick commands above the input box",data:"Data",reset:"Reset all notes and lists",hi:["Good night","Good morning","Good afternoon","Good evening"],sir:"sir",tiles:["To-Do","Shopping list","This month's expenses","Weather"],dir:"ltr",speech:"en-US",loc:"en-US",changed:"Language updated to English."},
+  de:{ready:"Dein Assistent ist bereit",placeholder:"Schreib an Maya",settings:"Einstellungen",close:"Schließen",appearance:"Darstellung",theme:"Theme",themeDesc:"Dunkles, helles oder System-Theme",sys:"System",light:"Hell",dark:"Dunkel",langTitle:"Sprache",langDesc:"Sprache der Oberfläche",font:"Schriftgröße",fontDesc:"Textgröße für Chat und Menü",small:"Klein",normal:"Normal",large:"Groß",exp:"Erlebnis",vib:"Vibration",vibDesc:"Haptisches Feedback bei Spielen",chips:"Schnellleiste",chipsDesc:"Schnellbefehle über dem Eingabefeld",data:"Daten",reset:"Alle Notizen und Listen löschen",hi:["Gute Nacht","Guten Morgen","Guten Tag","Guten Abend"],sir:"Chef",tiles:["Aufgaben","Einkaufsliste","Ausgaben","Wetter"],dir:"ltr",speech:"de-DE",loc:"de-DE",changed:"Sprache auf Deutsch geändert."},
+  fr:{ready:"Votre assistant est prêt",placeholder:"Écrire à Maya",settings:"Paramètres",close:"Fermer",appearance:"Apparence",theme:"Thème",themeDesc:"Thème sombre, clair ou système",sys:"Système",light:"Clair",dark:"Sombre",langTitle:"Langue",langDesc:"Langue de l'interface",font:"Taille du texte",fontDesc:"Échelle du texte",small:"Petit",normal:"Normal",large:"Grand",exp:"Expérience",vib:"Vibration",vibDesc:"Retour haptique dans les jeux",chips:"Barre rapide",chipsDesc:"Afficher les raccourcis",data:"Données",reset:"Réinitialiser les notes et listes",hi:["Bonne nuit","Bonjour","Bon après-midi","Bonsoir"],sir:"",tiles:["Tâches","Courses","Dépenses","Météo"],dir:"ltr",speech:"fr-FR",loc:"fr-FR",changed:"Langue changée en français."},
+  es:{ready:"Tu asistente está listo",placeholder:"Escribe a Maya",settings:"Ajustes",close:"Cerrar",appearance:"Apariencia",theme:"Tema",themeDesc:"Tema oscuro, claro o sistema",sys:"Sistema",light:"Claro",dark:"Oscuro",langTitle:"Idioma",langDesc:"Idioma de la interfaz",font:"Tamaño de letra",fontDesc:"Escala del texto",small:"Pequeño",normal:"Normal",large:"Grande",exp:"Experiencia",vib:"Vibración",vibDesc:"Respuesta háptica en juegos",chips:"Barra rápida",chipsDesc:"Mostrar comandos rápidos",data:"Datos",reset:"Restablecer notas y listas",hi:["Buenas noches","Buenos días","Buenas tardes","Buenas noches"],sir:"",tiles:["Tareas","Lista de compras","Gastos del mes","Clima"],dir:"ltr",speech:"es-ES",loc:"es-ES",changed:"Idioma cambiado a español."},
+  it:{ready:"Il tuo assistente è pronto",placeholder:"Scrivi a Maya",settings:"Impostazioni",close:"Chiudi",appearance:"Aspetto",theme:"Tema",themeDesc:"Tema scuro, chiaro o sistema",sys:"Sistema",light:"Chiaro",dark:"Scuro",langTitle:"Lingua",langDesc:"Lingua dell'interfaccia",font:"Dimensione testo",fontDesc:"Scala del testo",small:"Piccolo",normal:"Normale",large:"Grande",exp:"Esperienza",vib:"Vibrazione",vibDesc:"Feedback tattile nei giochi",chips:"Barra rapida",chipsDesc:"Mostra comandi rapidi",data:"Dati",reset:"Reimposta note e liste",hi:["Buonanotte","Buongiorno","Buon pomeriggio","Buonasera"],sir:"",tiles:["Da fare","Lista della spesa","Spese","Meteo"],dir:"ltr",speech:"it-IT",loc:"it-IT",changed:"Lingua impostata su italiano."},
+  pt:{ready:"Seu assistente está pronto",placeholder:"Escreva para Maya",settings:"Configurações",close:"Fechar",appearance:"Aparência",theme:"Tema",themeDesc:"Tema escuro, claro ou sistema",sys:"Sistema",light:"Claro",dark:"Escuro",langTitle:"Idioma",langDesc:"Idioma da interface",font:"Tamanho da fonte",fontDesc:"Escala do texto",small:"Pequeno",normal:"Normal",large:"Grande",exp:"Experiência",vib:"Vibração",vibDesc:"Feedback tátil nos jogos",chips:"Barra de atalhos",chipsDesc:"Mostrar comandos rápidos",data:"Dados",reset:"Redefinir notas e listas",hi:["Boa noite","Bom dia","Boa tarde","Boa noite"],sir:"",tiles:["Tarefas","Lista de compras","Gastos","Clima"],dir:"ltr",speech:"pt-BR",loc:"pt-BR",changed:"Idioma alterado para português."},
+  ru:{ready:"Ваш ассистент готов",placeholder:"Напишите Майе",settings:"Настройки",close:"Закрыть",appearance:"Внешний вид",theme:"Тема",themeDesc:"Тёмная, светлая или системная",sys:"Система",light:"Светлая",dark:"Тёмная",langTitle:"Язык",langDesc:"Язык интерфейса",font:"Размер шрифта",fontDesc:"Масштаб текста",small:"Мелкий",normal:"Обычный",large:"Крупный",exp:"Функции",vib:"Вибрация",vibDesc:"Тактильный отклик в играх",chips:"Панель команд",chipsDesc:"Показывать быстрые команды",data:"Данные",reset:"Сбросить все заметки и списки",hi:["Доброй ночи","Доброе утро","Добрый день","Добрый вечер"],sir:"",tiles:["Задачи","Покупки","Расходы","Погода"],dir:"ltr",speech:"ru-RU",loc:"ru-RU",changed:"Язык изменён на русский."},
+  ar:{ready:"مساعدك جاهز",placeholder:"اكتب لمايا",settings:"الإعدادات",close:"إغلاق",appearance:"المظهر",theme:"السمة",themeDesc:"داكن أو فاتح أو حسب النظام",sys:"النظام",light:"فاتح",dark:"داكن",langTitle:"اللغة",langDesc:"لغة الواجهة والمساعد",font:"حجم الخط",fontDesc:"مقياس النص",small:"صغير",normal:"عادي",large:"كبير",exp:"التجربة",vib:"الاهتزاز",vibDesc:"استجابة لمسية في الألعاب",chips:"شريط الاختصارات",chipsDesc:"إظهار الأوامر السريعة",data:"البيانات",reset:"مسح جميع الملاحظات والقوائم",hi:["تصبح على خير","صباح الخير","مساء الخير","مساء الخير"],sir:"",tiles:["المهام","قائمة التسوق","المصاريف","الطقس"],dir:"rtl",speech:"ar-SA",loc:"ar-SA",changed:"تم تغيير اللغة إلى العربية."},
+  ja:{ready:"アシスタント準備完了",placeholder:"Mayaに入力",settings:"設定",close:"閉じる",appearance:"外観",theme:"テーマ",themeDesc:"ダーク・ライト・システム",sys:"システム",light:"ライト",dark:"ダーク",langTitle:"言語",langDesc:"表示言語",font:"文字サイズ",fontDesc:"テキストの大きさ",small:"小",normal:"標準",large:"大",exp:"操作",vib:"バイブレーション",vibDesc:"ゲーム時の振動フィードバック",chips:"ショートカット",chipsDesc:"クイックコマンドを表示",data:"データ",reset:"すべてのメモとリストを削除",hi:["こんばんは","おはようございます","こんにちは","こんばんは"],sir:"",tiles:["やること","買い物リスト","支出","天気"],dir:"ltr",speech:"ja-JP",loc:"ja-JP",changed:"言語を日本語に変更しました。"},
+  ko:{ready:"어시스턴트 준비 완료",placeholder:"Maya에게 입력",settings:"설정",close:"닫기",appearance:"화면",theme:"테마",themeDesc:"다크, 라이트 또는 시스템",sys:"시스템",light:"라이트",dark:"다크",langTitle:"언어",langDesc:"인터페이스 언어",font:"글꼴 크기",fontDesc:"텍스트 크기",small:"작게",normal:"보통",large:"크게",exp:"경험",vib:"진동",vibDesc:"게임 및 알림 진동",chips:"단축 바",chipsDesc:"빠른 명령 표시",data:"데이터",reset:"모든 메모와 목록 초기화",hi:["안녕하세요","좋은 아침이에요","안녕하세요","좋은 저녁이에요"],sir:"",tiles:["할 일","장보기 목록","지출","날씨"],dir:"ltr",speech:"ko-KR",loc:"ko-KR",changed:"언어가 한국어로 변경되었습니다."},
+  zh:{ready:"助手已就绪",placeholder:"输入给 Maya",settings:"设置",close:"关闭",appearance:"外观",theme:"主题",themeDesc:"深色、浅色或跟随系统",sys:"系统",light:"浅色",dark:"深色",langTitle:"语言",langDesc:"界面语言",font:"字体大小",fontDesc:"文字缩放",small:"小",normal:"标准",large:"大",exp:"体验",vib:"震动",vibDesc:"游戏与提醒触感反馈",chips:"快捷栏",chipsDesc:"显示快捷命令",data:"数据",reset:"重置所有笔记和列表",hi:["晚安","早上好","下午好","晚上好"],sir:"",tiles:["待办事项","购物清单","本月支出","天气"],dir:"ltr",speech:"zh-CN",loc:"zh-CN",changed:"语言已切换为中文。"},
+  nl:{ready:"Je assistent is klaar",placeholder:"Typ aan Maya",settings:"Instellingen",close:"Sluiten",appearance:"Weergave",theme:"Thema",themeDesc:"Donker, licht of systeemthema",sys:"Systeem",light:"Licht",dark:"Donker",langTitle:"Taal",langDesc:"Taal van de interface",font:"Tekstgrootte",fontDesc:"Schaal voor tekst",small:"Klein",normal:"Normaal",large:"Groot",exp:"Ervaring",vib:"Trillen",vibDesc:"Haptische feedback bij spellen",chips:"Snelbalk",chipsDesc:"Snelle commando's tonen",data:"Gegevens",reset:"Alle notities en lijsten wissen",hi:["Goedenacht","Goedemorgen","Goedemiddag","Goedenavond"],sir:"",tiles:["Taken","Boodschappen","Uitgaven","Weer"],dir:"ltr",speech:"nl-NL",loc:"nl-NL",changed:"Taal gewijzigd naar Nederlands."},
+  pl:{ready:"Asystent jest gotowy",placeholder:"Napisz do Mayi",settings:"Ustawienia",close:"Zamknij",appearance:"Wygląd",theme:"Motyw",themeDesc:"Ciemny, jasny lub systemowy",sys:"System",light:"Jasny",dark:"Ciemny",langTitle:"Język",langDesc:"Język interfejsu",font:"Rozmiar czcionki",fontDesc:"Skala tekstu",small:"Mały",normal:"Normalny",large:"Duży",exp:"Wrażenia",vib:"Wibracje",vibDesc:"Wibracje w grach",chips:"Pasek skrótów",chipsDesc:"Pokaż szybkie polecenia",data:"Dane",reset:"Wyczyść notatki i listy",hi:["Dobranoc","Dzień dobry","Dzień dobry","Dobry wieczór"],sir:"",tiles:["Zadania","Zakupy","Wydatki","Pogoda"],dir:"ltr",speech:"pl-PL",loc:"pl-PL",changed:"Język zmieniony na polski."},
+  sv:{ready:"Din assistent är redo",placeholder:"Skriv till Maya",settings:"Inställningar",close:"Stäng",appearance:"Utseende",theme:"Tema",themeDesc:"Mörkt, ljust eller systemtema",sys:"System",light:"Ljust",dark:"Mörkt",langTitle:"Språk",langDesc:"Språk för gränssnittet",font:"Textstorlek",fontDesc:"Textskala",small:"Liten",normal:"Normal",large:"Stor",exp:"Upplevelse",vib:"Vibration",vibDesc:"Haptisk feedback",chips:"Genvägar",chipsDesc:"Visa snabbkommandon",data:"Data",reset:"Återställ anteckningar och listor",hi:["God natt","God morgon","God eftermiddag","God kväll"],sir:"",tiles:["Att göra","Inköpslista","Utgifter","Väder"],dir:"ltr",speech:"sv-SE",loc:"sv-SE",changed:"Språket har ändrats till svenska."},
+  az:{ready:"Asistentiniz hazırdır",placeholder:"Maya-ya yazın",settings:"Parametrlər",close:"Bağla",appearance:"Görünüş",theme:"Tema",themeDesc:"Qaranlıq, açıq və ya sistem teması",sys:"Sistem",light:"Açıq",dark:"Qaranlıq",langTitle:"Dil",langDesc:"İnterfeys və asistent dili",font:"Yazı ölçüsü",fontDesc:"Söhbət və menyu yazı miqyası",small:"Kiçik",normal:"Normal",large:"Böyük",exp:"Təcrübə",vib:"Titrəşim",vibDesc:"Oyunlarda və xatırlatmalarda titrəşim",chips:"Qısayol paneli",chipsDesc:"Sürətli əmrləri göstər",data:"Məlumat",reset:"Bütün qeydləri və siyahıları sıfırla",hi:["Gecəniz xeyrə","Sabahınız xeyir","Günortanız xeyir","Axşamınız xeyir"],sir:"əfəndim",tiles:["Görüləcək işlər","Alış-veriş siyahısı","Bu ayın xərcləri","Hava durumu"],dir:"ltr",speech:"az-AZ",loc:"az-AZ",changed:"Dil Azərbaycan dilinə dəyişdirildi."}
+};
+function applyLang(){
+  const L = I18N[prefs.lang] || I18N.tr;
+  document.documentElement.lang = prefs.lang || 'tr';
+  document.documentElement.dir = L.dir || 'ltr';
+  const status = document.querySelector('.who span'); if(status) status.textContent = L.ready;
+  if(q) q.placeholder = L.placeholder;
+  const setTop = document.querySelector('#settings .top b'); if(setTop) setTop.textContent = L.settings;
+  const closeSet = $('closeSettings'); if(closeSet) closeSet.textContent = L.close;
+  const h2s = document.querySelectorAll('#settings h2');
+  if(h2s[0]) h2s[0].textContent = L.appearance;
+  if(h2s[1]) h2s[1].textContent = L.exp;
+  if(h2s[3]) h2s[3].textContent = L.data;
+  const items = document.querySelectorAll('#settings .set-item');
+  // 0: Tema, 1: Dil, 2: Yazı boyutu, 3: Titreşim, 4: Kısayol çubuğu
+  if(items[0]){items[0].querySelector('b').textContent=L.theme;items[0].querySelector('small').textContent=L.themeDesc;}
+  if(items[1]){items[1].querySelector('b').textContent=L.langTitle;items[1].querySelector('small').textContent=L.langDesc;}
+  if(items[2]){items[2].querySelector('b').textContent=L.font;items[2].querySelector('small').textContent=L.fontDesc;}
+  if(items[3]){items[3].querySelector('b').textContent=L.vib;items[3].querySelector('small').textContent=L.vibDesc;}
+  if(items[4]){items[4].querySelector('b').textContent=L.chips;items[4].querySelector('small').textContent=L.chipsDesc;}
+  const tBtns = document.querySelectorAll('[data-theme-val]');
+  if(tBtns[0]) tBtns[0].textContent = L.sys;
+  if(tBtns[1]) tBtns[1].textContent = L.light;
+  if(tBtns[2]) tBtns[2].textContent = L.dark;
+  const fBtns = document.querySelectorAll('[data-font-val]');
+  if(fBtns[0]) fBtns[0].textContent = L.small;
+  if(fBtns[1]) fBtns[1].textContent = L.normal;
+  if(fBtns[2]) fBtns[2].textContent = L.large;
+  const rd = $('resetData'); if(rd) rd.textContent = L.reset;
+  const ls = $('langSel'); if(ls) ls.value = prefs.lang || 'tr';
+  const hr = new Date().getHours();
+  const hiText = hr<6?L.hi[0]:hr<12?L.hi[1]:hr<18?L.hi[2]:L.hi[3];
+  const who = (prefs.name && prefs.name.trim()) ? prefs.name.trim() : L.sir;
+  const hiEl = $('hi'); if(hiEl) hiEl.textContent = hiText + (who ? ' ' + who : '');
+  const dayEl = $('day'); if(dayEl) dayEl.textContent = new Date().toLocaleDateString(L.loc,{weekday:'long',day:'numeric',month:'long'});
+  const tileBtns = document.querySelectorAll('#home .tiles button');
+  tileBtns.forEach((btn, idx) => {
+    const svg = btn.querySelector('svg');
+    if(L.tiles[idx] && svg){ btn.textContent = ''; btn.append(svg, L.tiles[idx]); }
+  });
+}
+
+function buzz(p){if(prefs.vib)navigator.vibrate?.(p)}
+applyPrefs();
+$('settingsBtn').addEventListener('click',()=>$('settings').showModal());
+$('closeSettings').addEventListener('click',()=>$('settings').close());
+$('settings').addEventListener('click',e=>{if(e.target===$('settings'))$('settings').close()});
+document.querySelectorAll('[data-theme-val]').forEach(b=>b.addEventListener('click',()=>{prefs.theme=b.dataset.themeVal;savePrefs(prefs);applyPrefs();buzz(20)}));
+document.querySelectorAll('[data-font-val]').forEach(b=>b.addEventListener('click',()=>{prefs.font=b.dataset.fontVal;savePrefs(prefs);applyPrefs();buzz(20)}));
+$('tglVib').addEventListener('click',()=>{prefs.vib=!prefs.vib;savePrefs(prefs);applyPrefs();if(prefs.vib)navigator.vibrate?.(35)});
+$('tglChips').addEventListener('click',()=>{prefs.chips=!prefs.chips;savePrefs(prefs);applyPrefs();buzz(20)});
+$('langSel')?.addEventListener('change',e=>{
+  prefs.lang=e.target.value;savePrefs(prefs);applyPrefs();buzz(20);
+  const L=I18N[prefs.lang]||I18N.tr;
+  say(L.changed);
+});
+$('prefName')?.addEventListener('input',e=>{prefs.name=e.target.value;savePrefs(prefs);applyPrefs();});
+$('prefCity')?.addEventListener('input',e=>{prefs.city=e.target.value;savePrefs(prefs);});
+$('tglTts')?.addEventListener('click',()=>{prefs.tts=!prefs.tts;savePrefs(prefs);applyPrefs();buzz(20);if(!prefs.tts&&'speechSynthesis' in window)speechSynthesis.cancel();});
+$('tglAutoSend')?.addEventListener('click',()=>{prefs.autoSend=!prefs.autoSend;savePrefs(prefs);applyPrefs();buzz(20);});
+$('exportData')?.addEventListener('click',()=>{
+  const keys=['maya-notes','maya-todo','maya-shop','maya-spend','maya-birthdays','maya-people','maya-prefs'];
+  const dump={};keys.forEach(k=>{const v=localStorage.getItem(k);if(v)dump[k]=JSON.parse(v);});
+  const blob=new Blob([JSON.stringify(dump,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='maya-yedek.json';a.click();
+  say('Yedek dosyası indirildi (maya-yedek.json).');
+});
+$('importData')?.addEventListener('click',()=>$('importFile')?.click());
+$('importFile')?.addEventListener('change',async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    Object.entries(data).forEach(([k,v])=>{if(k.startsWith('maya-'))localStorage.setItem(k,JSON.stringify(v));});
+    prefs=loadPrefs();applyPrefs();$('settings').close();
+    say('Yedek başarıyla yüklendi!');
+  }catch(err){say('Yedek dosyası okunamadı. Geçerli bir .json dosyası seçin.');}
+  e.target.value='';
+});
+$('resetData').addEventListener('click',()=>{
+  if(confirm('Kayıtlı tüm notlar, listeler, harcamalar ve doğum günleri silinecek. Emin misiniz?')){
+    ['maya-notes','maya-todo','maya-shop','maya-spend','maya-birthdays','maya-people'].forEach(k=>localStorage.removeItem(k));
+    $('settings').close();
+    say('Tüm kayıtlı notlar ve listeler sıfırlandı efendim.');
+  }
+});
+
+
+/* Akıllı PWA Kurulum Butonu */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+function triggerInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;});
+  }else if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    say("iPhone'a kurmak için Safari'de alttaki Paylaş simgesine basıp 'Ana Ekrana Ekle' seçin efendim.");
+  }else if(window.matchMedia('(display-mode: standalone)').matches){
+    say("Maya zaten telefonunuza kurulu görünüyor efendim.");
+  }else{
+    say("Tarayıcı menüsünden (sağ üstteki üç nokta ⋮) 'Ana ekrana ekle' veya 'Uygulamayı yükle' seçeneğine dokunun efendim.");
+  }
+}
+$('installHomeBtn')?.addEventListener('click',triggerInstall);
+$('installSetBtn')?.addEventListener('click',()=>{$('settings').close();triggerInstall();});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
